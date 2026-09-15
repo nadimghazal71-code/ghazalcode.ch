@@ -135,8 +135,8 @@ const CONTENT = {
         repo: "https://github.com/nadimghazal71-code/swiss-qr-bill-studio"
       },
       {
-        title: "Deutsch Trainer — A1 & A2",
-        description: "A vocabulary trainer covering both Goethe word lists — 1,366 words across A1 and A2 — built while studying for the exams myself. Each level is a separate track with its own spaced-repetition schedule and progress, on both the web app and the React Native build.",
+        title: "Deutsch Trainer — A1, A2 & B1",
+        description: "A vocabulary trainer covering three Goethe word lists — 3,211 words across A1, A2 and B1 — built while studying for the exams myself. Each level is a separate track with its own spaced-repetition schedule and progress, on both the web app and the React Native build.",
         tags: ["JavaScript", "React Native", "Expo"],
         image: "assets/project-deutsch.png",
         imageAlt: "A vocabulary flashcard reading 'die Ausbildung' with its level progress dots",
