@@ -14,7 +14,7 @@ const CONTENT = {
 
     // Labels for the nav bar links, keyed to match the section IDs in index.html
     nav: { about: "About", skills: "Skills", languages: "Languages", experience: "Experience", education: "Education", projects: "Projects", contact: "Contact" },
-    langSwitch: { label: "DE", aria: "Deutsche Version anzeigen" },
+    langSwitch: { aria: "Deutsche Version anzeigen" },
 
     // Top banner: name, role, tagline, and the CTA button
     hero: {
@@ -190,7 +190,7 @@ const CONTENT = {
     },
 
     nav: { about: "Über mich", skills: "Kenntnisse", languages: "Sprachen", experience: "Erfahrung", education: "Ausbildung", projects: "Projekte", contact: "Kontakt" },
-    langSwitch: { label: "EN", aria: "Show English version" },
+    langSwitch: { aria: "Show English version" },
 
     hero: {
       eyebrow: "Hallo, ich bin",

@@ -59,7 +59,9 @@ function renderMeta() {
   document.title = m.title;
   document.querySelector('meta[name="description"]').content = m.description;
   const btn = document.getElementById("langToggle");
-  btn.textContent = t().langSwitch.label;
+  btn.innerHTML = Object.keys(CONTENT)
+    .map(code => `<span class="lang-option${code === lang ? " is-active" : ""}">${code.toUpperCase()}</span>`)
+    .join("");
   btn.setAttribute("aria-label", t().langSwitch.aria);
 }
 
