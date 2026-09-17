@@ -7,15 +7,21 @@ Served by GitHub Pages at [ghazalcode.ch](https://ghazalcode.ch).
 
 ## Editing the content
 
-All wording lives in [`content.js`](content.js) as a single `CONTENT` object —
-nav labels, hero text, about, skills, languages, experience, education, projects
-and contact. `script.js` renders it into the placeholder elements in
-`index.html` on load.
+All wording lives in [`content.js`](content.js), once per language:
+`CONTENT.en` and `CONTENT.de` have the same shape — nav labels, hero text,
+about, skills, languages, experience, education, projects and contact.
+`script.js` renders the active language into the placeholder elements in
+`index.html`.
 
-**To change any text on the site, edit `content.js`.** You should not need to
-touch `index.html` or `script.js` unless you are adding a new kind of section.
+English is the default. The EN/DE button in the navbar switches language and
+the choice is remembered; `?lang=de` links straight to the German version.
 
-Adding a project is one entry in `CONTENT.projects.items`:
+**To change any text on the site, edit `content.js` — in both languages.** You
+should not need to touch `index.html` or `script.js` unless you are adding a new
+kind of section.
+
+Adding a project is one entry in `CONTENT.en.projects.items` and its
+translation in `CONTENT.de.projects.items`:
 
 ```js
 {

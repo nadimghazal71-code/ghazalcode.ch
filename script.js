@@ -1,13 +1,37 @@
 /*
-  Reads the data in content.js (CONTENT) and renders it into the empty
-  placeholder elements in index.html. Each renderX() function handles one
-  section; renderAll() runs them all once on page load. Below that, this
-  file also wires up the mobile nav toggle, the contact form, and the
+  Reads the data in content.js (CONTENT.en / CONTENT.de) and renders the
+  active language into the empty placeholder elements in index.html. Each
+  renderX() function handles one section; renderAll() runs them all, on page
+  load and again whenever the language is switched. Below that, this file
+  also wires up the mobile nav toggle, the contact form, and the
   scroll-reveal fade-in animation for each section.
 */
 
+const LANG_KEY = "lang";
+
+// English is the default; ?lang=de links to the German version directly, and a
+// visitor's last choice is remembered. Storage can throw (privacy mode), so it's guarded.
+function initialLang() {
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (CONTENT[fromUrl]) return fromUrl;
+  try {
+    const stored = localStorage.getItem(LANG_KEY);
+    if (CONTENT[stored]) return stored;
+  } catch (e) {}
+  return "en";
+}
+
+let lang = initialLang();
+const t = () => CONTENT[lang];
+
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
+  renderAll();
+}
+
 function renderNav() {
-  const nav = CONTENT.nav;
+  const nav = t().nav;
   const links = [
     ["#about", nav.about],
     ["#skills", nav.skills],
@@ -29,8 +53,18 @@ function renderNav() {
   });
 }
 
+function renderMeta() {
+  const m = t().meta;
+  document.documentElement.lang = lang;
+  document.title = m.title;
+  document.querySelector('meta[name="description"]').content = m.description;
+  const btn = document.getElementById("langToggle");
+  btn.textContent = t().langSwitch.label;
+  btn.setAttribute("aria-label", t().langSwitch.aria);
+}
+
 function renderHero() {
-  const c = CONTENT;
+  const c = t();
   document.getElementById("heroEyebrow").textContent = c.hero.eyebrow;
   document.getElementById("heroRole").textContent = c.hero.role;
   document.getElementById("heroTagline").textContent = c.hero.tagline;
@@ -38,7 +72,7 @@ function renderHero() {
 }
 
 function renderAbout() {
-  const c = CONTENT.about;
+  const c = t().about;
   document.getElementById("aboutTag").textContent = c.tag;
   document.getElementById("aboutHeading").textContent = c.heading;
   document.getElementById("aboutBio").textContent = c.bio;
@@ -52,7 +86,7 @@ function renderAbout() {
 }
 
 function renderSkills() {
-  const c = CONTENT.skills;
+  const c = t().skills;
   document.getElementById("skillsTag").textContent = c.tag;
   document.getElementById("skillsHeading").textContent = c.heading;
   document.getElementById("skillsGrid").innerHTML = c.categories
@@ -66,7 +100,7 @@ function renderSkills() {
 }
 
 function renderLanguages() {
-  const c = CONTENT.languages;
+  const c = t().languages;
   document.getElementById("languagesTag").textContent = c.tag;
   document.getElementById("languagesHeading").textContent = c.heading;
   document.getElementById("languagesGrid").innerHTML = c.list
@@ -108,9 +142,10 @@ function renderTimeline(containerId, tagId, headingId, data) {
 }
 
 function renderProjects() {
-  const c = CONTENT.projects;
+  const c = t().projects;
   document.getElementById("projectsTag").textContent = c.tag;
   document.getElementById("projectsHeading").textContent = c.heading;
+  document.getElementById("projectsIntro").textContent = c.intro;
   document.getElementById("projectsGrid").innerHTML = c.items
     // With no image, the card falls back to one of the thumb-1/2/3 gradients
     // so it still looks deliberate rather than empty.
@@ -126,8 +161,8 @@ function renderProjects() {
             ? `<ul class="project-tags">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>`
             : ""}
           <div class="project-links">
-            ${p.demo ? `<a href="${p.demo}" class="project-link project-link--demo" target="_blank" rel="noopener">Live demo ↗</a>` : ""}
-            ${p.repo ? `<a href="${p.repo}" class="project-link" target="_blank" rel="noopener">Code on GitHub ↗</a>` : ""}
+            ${p.demo ? `<a href="${p.demo}" class="project-link project-link--demo" target="_blank" rel="noopener">${c.demoLabel}</a>` : ""}
+            ${p.repo ? `<a href="${p.repo}" class="project-link" target="_blank" rel="noopener">${c.repoLabel}</a>` : ""}
           </div>
         </div>
       </div>
@@ -135,7 +170,7 @@ function renderProjects() {
 }
 
 function renderContact() {
-  const c = CONTENT.contact;
+  const c = t().contact;
   document.getElementById("contactTag").textContent = c.tag;
   document.getElementById("contactHeading").textContent = c.heading;
   document.getElementById("contactText").textContent = c.text;
@@ -155,17 +190,18 @@ function renderContact() {
 }
 
 function renderFooter() {
-  document.getElementById("footerText").textContent = CONTENT.footer.replace("{year}", new Date().getFullYear());
+  document.getElementById("footerText").textContent = t().footer.replace("{year}", new Date().getFullYear());
 }
 
 function renderAll() {
+  renderMeta();
   renderNav();
   renderHero();
   renderAbout();
   renderSkills();
   renderLanguages();
-  renderTimeline("experienceTimeline", "experienceTag", "experienceHeading", CONTENT.experience);
-  renderTimeline("educationTimeline", "educationTag", "educationHeading", CONTENT.education);
+  renderTimeline("experienceTimeline", "experienceTag", "experienceHeading", t().experience);
+  renderTimeline("educationTimeline", "educationTag", "educationHeading", t().education);
   renderProjects();
   renderContact();
   renderFooter();
@@ -175,6 +211,10 @@ function renderAll() {
 const navToggle = document.getElementById("navToggle");
 navToggle.addEventListener("click", () => {
   document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  setLang(lang === "en" ? "de" : "en");
 });
 
 renderAll();
@@ -188,7 +228,7 @@ renderAll();
 const contactForm = document.getElementById("contactForm");
 contactForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = CONTENT.contact.form;
+  const f = t().contact.form;
   const note = document.getElementById("formNote");
   const submitBtn = document.getElementById("formSubmit");
 
