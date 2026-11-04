@@ -93,10 +93,12 @@ function renderSkills() {
   document.getElementById("skillsHeading").textContent = c.heading;
   document.getElementById("skillsGrid").innerHTML = c.categories
     .map(cat => `
-      <div class="skill-card">
+      <div class="skill-card${cat.featured ? " skill-card--featured" : ""}">
         <div class="skill-icon">${cat.icon}</div>
-        <h3>${cat.title}</h3>
-        <p>${cat.items}</p>
+        <div class="skill-body">
+          <h3>${cat.title}</h3>
+          <p>${cat.items}</p>
+        </div>
       </div>
     `).join("");
 }

@@ -44,8 +44,9 @@ const CONTENT = {
     skills: {
       tag: "Skills",
       heading: "What I bring to the table",
+      // `featured: true` gives a category the wide card across the top of the grid
       categories: [
-        { icon: "🤖", title: "AI Development", items: "Claude & Claude Code, AI pair programming, prompt engineering, rapid prototyping" },
+        { icon: "🤖", title: "AI Development", items: "Claude & Claude Code, AI pair programming, prompt engineering, rapid prototyping", featured: true },
         { icon: "⚛️", title: "Frontend", items: "React, React Native, TypeScript, JavaScript (ES6+), HTML5, CSS3, Responsive Design" },
         { icon: "📊", title: "Reporting", items: "BIRT Report Design, Data Validation, Business Analysis" },
         { icon: "🗄️", title: "Backend / DB", items: "Java, C++, PHP, SQL, Database Maintenance" },
@@ -59,7 +60,7 @@ const CONTENT = {
       heading: "Languages I speak",
       list: [
         { name: "English", level: "Professional Proficiency (C1)", pct: 90 },
-        { name: "German", level: "A2 completed — currently enrolled in the B1 course", pct: 45 },
+        { name: "German", level: "A2 completed, B1 in progress", pct: 45 },
         { name: "Arabic", level: "Native", pct: 100 }
       ]
     },
@@ -127,8 +128,8 @@ const CONTENT = {
     */
     projects: {
       tag: "Projects",
-      heading: "Built with Claude",
-      intro: "Every project here, and this website itself, was designed, built and deployed with Claude as my AI pair programmer — I own the architecture, review every change and test the result.",
+      heading: "Built by me, AI-assisted",
+      intro: "I designed, built and shipped every project here — and this website itself — leveraging AI as a pair programmer. The architecture, code review and testing are mine.",
       demoLabel: "Live demo ↗",
       repoLabel: "Code on GitHub ↗",
       items: [
@@ -212,7 +213,7 @@ const CONTENT = {
       tag: "Kenntnisse",
       heading: "Kenntnisse & Tools",
       categories: [
-        { icon: "🤖", title: "KI-Entwicklung", items: "Claude & Claude Code, KI-Pair-Programming, Prompt Engineering, Rapid Prototyping" },
+        { icon: "🤖", title: "KI-Entwicklung", items: "Claude & Claude Code, KI-Pair-Programming, Prompt Engineering, Rapid Prototyping", featured: true },
         { icon: "⚛️", title: "Frontend", items: "React, React Native, TypeScript, JavaScript (ES6+), HTML5, CSS3, Responsive Design" },
         { icon: "📊", title: "Reporting", items: "BIRT Report Design, Datenvalidierung, Business-Analyse" },
         { icon: "🗄️", title: "Backend / DB", items: "Java, C++, PHP, SQL, Datenbankpflege" },
@@ -225,7 +226,7 @@ const CONTENT = {
       heading: "Meine Sprachen",
       list: [
         { name: "Englisch", level: "Verhandlungssicher (C1)", pct: 90 },
-        { name: "Deutsch", level: "A2 absolviert — derzeit im B1-Kurs eingeschrieben", pct: 45 },
+        { name: "Deutsch", level: "A2 abgeschlossen, B1 läuft", pct: 45 },
         { name: "Arabisch", level: "Muttersprache", pct: 100 }
       ]
     },
@@ -288,8 +289,8 @@ const CONTENT = {
 
     projects: {
       tag: "Projekte",
-      heading: "Mit Claude entwickelt",
-      intro: "Alle Projekte hier – und diese Website selbst – habe ich mit Claude als KI-Pair-Programmer konzipiert, entwickelt und veröffentlicht. Architektur, Code-Review und Tests liegen bei mir.",
+      heading: "Von mir entwickelt, KI-gestützt",
+      intro: "Jedes Projekt hier – und diese Website selbst – habe ich konzipiert, entwickelt und veröffentlicht, mit KI als Pair-Programmer. Architektur, Code-Review und Tests liegen bei mir.",
       demoLabel: "Live-Demo ↗",
       repoLabel: "Code auf GitHub ↗",
       items: [

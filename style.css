@@ -262,6 +262,10 @@ ul { list-style: none; }
   position: relative;
   z-index: 1;
 }
+/* Jumping to a section from the nav parks its top edge at the top of the
+   viewport, which the sticky navbar then covers — taking the section's tag
+   chip with it. Offsetting by the bar's height plus a little clears it. */
+section[id] { scroll-margin-top: 80px; }
 .section-head { margin-bottom: var(--head-gap); }
 .tag {
   display: inline-block;
@@ -336,10 +340,14 @@ ul { list-style: none; }
   line-height: 1.5;
 }
 
-/* Skills — category cards, one per skill group (Frontend, Reporting, etc.) */
+/*
+  Skills — the headline skill gets a wide featured card across the top, with
+  the remaining four in a 2×2 block beneath it. Five equal cards would either
+  leave one stranded on its own row or squeeze all five too narrow to read.
+*/
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--grid-gap);
 }
 .skill-card {
@@ -356,6 +364,30 @@ ul { list-style: none; }
 .skill-icon { font-size: 2.2rem; margin-bottom: 14px; }
 .skill-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
 .skill-card p { color: var(--text-dim); margin: 0; font-size: 0.92rem; line-height: 1.6; }
+
+/* The featured card: full width, icon beside the text, and tinted so it
+   lifts off the page rather than reading as just a wider sibling. */
+.skill-card--featured {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 28px 30px;
+  background:
+    linear-gradient(135deg, rgba(37,99,235,0.20), rgba(124,58,237,0.12)),
+    var(--card);
+  border-color: rgba(124,58,237,0.38);
+  box-shadow: 0 14px 36px rgba(37,99,235,0.16);
+}
+.skill-card--featured .skill-icon {
+  font-size: 2.8rem;
+  margin: 0;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.skill-card--featured .skill-body { min-width: 0; }
+.skill-card--featured h3 { font-size: 1.32rem; }
+.skill-card--featured p { font-size: 0.95rem; }
 
 /* Timeline — shared by the Experience and Education sections (vertical line + dots) */
 .timeline {
@@ -415,17 +447,39 @@ ul { list-style: none; }
   border-radius: var(--radius);
   padding: 22px 24px;
   border: 1px solid rgba(255,255,255,0.06);
+  container-type: inline-size;
 }
+/*
+  Stacked by default so a level is always on one line, then placed opposite
+  the name once the card itself is wide enough for both. Keying off the card
+  rather than the viewport keeps all three cards in step: at in-between widths
+  a viewport rule would leave "Native" beside its name while the two longer
+  levels dropped below theirs.
+*/
 .language-top {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   margin-bottom: 12px;
-  flex-wrap: wrap;
 }
-.language-name { font-weight: 700; font-size: 1.05rem; }
-.language-level { color: var(--text-dim); font-size: 0.85rem; text-align: right; }
+.language-name { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.language-level {
+  color: var(--text-dim);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+/* 280px is the content box, padding excluded — the widest name + level pair
+   (German) measures 274px, so this is the point where both still fit. */
+@container (min-width: 280px) {
+  .language-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .language-level { text-align: right; }
+}
 .language-bar {
   height: 8px;
   border-radius: 50px;
@@ -455,7 +509,9 @@ ul { list-style: none; }
   transform: translateY(-8px);
   box-shadow: var(--shadow);
 }
-.project-thumb { height: 160px; overflow: hidden; background: var(--bg-soft); }
+/* 19:8 matches the 760×320 screenshots, so object-fit: cover fills the frame
+   without cropping them — a fixed height cut a quarter off the top and bottom. */
+.project-thumb { aspect-ratio: 19 / 8; overflow: hidden; background: var(--bg-soft); }
 .project-thumb img {
   display: block;
   width: 100%;
@@ -655,6 +711,13 @@ ul { list-style: none; }
   .avatar-photo { border-radius: 26px; }
   .contact-details li { flex-direction: column; align-items: flex-start; text-align: left; }
   .info-grid { grid-template-columns: 1fr; }
+  /* Skills stack to one column; the featured card goes back to icon-on-top */
+  .skills-grid { grid-template-columns: 1fr; }
+  .skill-card--featured {
+    display: block;
+    padding: 30px 24px;
+  }
+  .skill-card--featured .skill-icon { margin-bottom: 14px; }
 }
 
 /*
