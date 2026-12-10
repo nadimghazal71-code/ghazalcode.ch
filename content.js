@@ -141,7 +141,7 @@ const CONTENT = {
           tags: ["Claude Code", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Arabic RTL"],
           image: "assets/project-schoolbridge.png",
           imageAlt: "A teacher's gradebook on desktop next to the same app on a phone, mirrored right to left for Arabic",
-          demo: "https://schoolbridge-demo.vercel.app/"
+          demo: "https://schoolbridge.ghazalcode.ch/"
         },
         {
           title: "Swiss QR-Bill Studio",
@@ -318,7 +318,7 @@ const CONTENT = {
           tags: ["Claude Code", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Arabisch RTL"],
           image: "assets/project-schoolbridge.png",
           imageAlt: "Ein Notenbuch für Lehrpersonen am Desktop neben derselben App auf dem Handy, für Arabisch von rechts nach links gespiegelt",
-          demo: "https://schoolbridge-demo.vercel.app/"
+          demo: "https://schoolbridge.ghazalcode.ch/"
         },
         {
           title: "Swiss QR-Bill Studio",

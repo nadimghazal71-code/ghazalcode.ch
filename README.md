@@ -44,9 +44,9 @@ message by email. The endpoint is `CONTENT.contact.form.endpoint` in
 
 ## Live demos
 
-SchoolBridge's demo is a separate Next.js app on Vercel
-(`schoolbridge-demo.vercel.app`, later `schoolbridge.ghazalcode.ch` once its
-CNAME record is in Cloudflare), so its card only links there. Five Minutes Studio has no public build yet, so its card shows a
+SchoolBridge's demo is a separate Next.js app on Vercel at
+`schoolbridge.ghazalcode.ch` (a CNAME record in Cloudflare), so its card only
+links there. Five Minutes Studio has no public build yet, so its card shows a
 `note` instead of links. The other two demos are built copies committed under
 `projects/`, so they are served from this same domain:
 
