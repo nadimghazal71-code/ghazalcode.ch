@@ -492,10 +492,12 @@ section[id] { scroll-margin-top: 80px; }
   background: linear-gradient(90deg, var(--primary), var(--accent));
 }
 
-/* Projects — placeholder cards for now; real project data goes in content.js */
+/* Projects — card data lives in content.js. The 420px minimum gives two
+   columns on desktop (four cards read as a 2 × 2 grid instead of 3 + 1) and
+   one column on phones; min() keeps it from overflowing narrow screens. */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: var(--grid-gap);
 }
 .project-card {
@@ -552,6 +554,8 @@ section[id] { scroll-margin-top: 80px; }
 .project-link:hover { color: var(--accent); }
 /* The demo is the primary action, so it gets the underline the repo link doesn't */
 .project-link--demo { text-decoration: underline; text-underline-offset: 4px; }
+/* Stands in for the links on a project that has no public build yet */
+.project-note { color: var(--text-dim); font-size: 0.9rem; font-weight: 600; }
 
 /* Contact — direct details + message form (submits via the relay set in content.js) */
 .contact-wrap {

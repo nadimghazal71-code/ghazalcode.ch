@@ -122,9 +122,11 @@ const CONTENT = {
     },
 
     /*
-      One card per project. `demo` is a live, clickable build hosted on this same
-      domain; `repo` is the public source. Either can be omitted and the button
-      simply won't render (see script.js renderProjects).
+      One card per project, shown in this order (left to right, then the next
+      row). `demo` is a live, clickable build on this domain or a subdomain of
+      it; `repo` is the public source. Either can be omitted and the button
+      simply won't render; `note` shows a short line in their place, e.g. for a
+      project that has no public build yet (see script.js renderProjects).
     */
     projects: {
       tag: "Projects",
@@ -134,6 +136,14 @@ const CONTENT = {
       repoLabel: "Code on GitHub ↗",
       items: [
         {
+          title: "SchoolBridge",
+          description: "A multi-school management platform for Lebanon — grades, attendance, homework, timetables, report cards and parent messaging in one place — built with Claude in English, French and fully right-to-left Arabic. Every permission is enforced in the database with row-level security, backed by over 350 automated tests, three QA review rounds and backup-restore drills. The demo runs on made-up schools.",
+          tags: ["Claude Code", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Arabic RTL"],
+          image: "assets/project-schoolbridge.png",
+          imageAlt: "A teacher's gradebook on desktop next to the same app on a phone, mirrored right to left for Arabic",
+          demo: "https://schoolbridge-demo.vercel.app/"
+        },
+        {
           title: "Swiss QR-Bill Studio",
           description: "A generator, validator and decoder for the Swiss QR-bill — the payment slip on every Swiss invoice since 2020 — built with Claude. Implements the SIX Implementation Guidelines v2.3: IBAN validation, the Modulo 10 recursive check digit, ISO 11649 creditor references, and the full Swiss Payments Code, with the slip rendered at true 210 × 105 mm for print.",
           tags: ["Claude Code", "React", "TypeScript", "Vite", "Swiss Payment Standards"],
@@ -141,6 +151,14 @@ const CONTENT = {
           imageAlt: "A Swiss QR-bill payment slip with its QR code and Swiss cross",
           demo: "projects/qr-bill/",
           repo: "https://github.com/nadimghazal71-code/swiss-qr-bill-studio"
+        },
+        {
+          title: "Five Minutes Studio",
+          description: "A browser studio for producing the low-poly animated comedy shorts of Hayda Ghalat, built with Claude. Each vertical 9:16 episode is a three.js scene in a retro PS1 style with Arabic subtitles, driven by an editable timeline for camera, acting and subtitles: scrub it, retime scenes, add a narration track and export the finished video at 1080 × 1920.",
+          tags: ["Claude", "React", "three.js", "WebGL", "Video export"],
+          image: "assets/project-five-minutes-studio.png",
+          imageAlt: "A video editor with a phone-sized preview of a low-poly character, and a timeline of scenes, narration and subtitles",
+          note: "Standalone app coming soon"
         },
         {
           title: "Deutsch Trainer — A1, A2 & B1",
@@ -295,6 +313,14 @@ const CONTENT = {
       repoLabel: "Code auf GitHub ↗",
       items: [
         {
+          title: "SchoolBridge",
+          description: "Verwaltungsplattform für viele Schulen im Libanon – Noten, Anwesenheit, Hausaufgaben, Stundenpläne, Zeugnisse und Elternkommunikation an einem Ort –, mit Claude entwickelt, auf Englisch, Französisch und vollständig rechts-nach-links auf Arabisch. Jede Berechtigung wird in der Datenbank per Row-Level Security durchgesetzt, abgesichert durch über 350 automatisierte Tests, drei QA-Runden und Backup-Restore-Übungen. Die Demo läuft mit erfundenen Schulen.",
+          tags: ["Claude Code", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Arabisch RTL"],
+          image: "assets/project-schoolbridge.png",
+          imageAlt: "Ein Notenbuch für Lehrpersonen am Desktop neben derselben App auf dem Handy, für Arabisch von rechts nach links gespiegelt",
+          demo: "https://schoolbridge-demo.vercel.app/"
+        },
+        {
           title: "Swiss QR-Bill Studio",
           description: "Generator, Validator und Decoder für die Schweizer QR-Rechnung – den Zahlteil auf jeder Schweizer Rechnung seit 2020 –, entwickelt mit Claude. Umsetzung der SIX Implementation Guidelines v2.3: IBAN-Validierung, rekursive Modulo-10-Prüfziffer, ISO-11649-Creditor-Referenzen und der vollständige Swiss Payments Code, mit druckgenauem Zahlteil im Format 210 × 105 mm.",
           tags: ["Claude Code", "React", "TypeScript", "Vite", "Schweizer Zahlungsstandards"],
@@ -302,6 +328,14 @@ const CONTENT = {
           imageAlt: "Ein Schweizer QR-Zahlteil mit QR-Code und Schweizerkreuz",
           demo: "projects/qr-bill/",
           repo: "https://github.com/nadimghazal71-code/swiss-qr-bill-studio"
+        },
+        {
+          title: "Five Minutes Studio",
+          description: "Ein Browser-Studio für die animierten Low-Poly-Comedy-Kurzvideos von Hayda Ghalat, entwickelt mit Claude. Jede Episode im Hochformat 9:16 ist eine three.js-Szene im Retro-PS1-Look mit arabischen Untertiteln, gesteuert über eine bearbeitbare Timeline für Kamera, Figuren und Untertitel: durchspulen, Szenen neu timen, Sprachaufnahme hinzufügen und das fertige Video in 1080 × 1920 exportieren.",
+          tags: ["Claude", "React", "three.js", "WebGL", "Videoexport"],
+          image: "assets/project-five-minutes-studio.png",
+          imageAlt: "Ein Video-Editor mit Handy-Vorschau einer Low-Poly-Figur und einer Timeline aus Szenen, Sprachaufnahme und Untertiteln",
+          note: "Eigenständige App folgt in Kürze"
         },
         {
           title: "Deutsch Trainer — A1, A2 & B1",

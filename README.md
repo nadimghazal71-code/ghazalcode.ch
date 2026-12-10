@@ -29,7 +29,8 @@ translation in `CONTENT.de.projects.items`:
   description: "…",
   tags: ["React", "TypeScript"],
   demo: "projects/slug/",                     // optional
-  repo: "https://github.com/user/repo"        // optional
+  repo: "https://github.com/user/repo",       // optional
+  note: "Coming soon"                         // optional, shown when there is no link
 }
 ```
 
@@ -43,8 +44,11 @@ message by email. The endpoint is `CONTENT.contact.form.endpoint` in
 
 ## Live demos
 
-The two project demos are built copies committed under `projects/`, so they are
-served from this same domain:
+SchoolBridge's demo is a separate Next.js app on Vercel
+(`schoolbridge-demo.vercel.app`, later `schoolbridge.ghazalcode.ch` once its
+CNAME record is in Cloudflare), so its card only links there. Five Minutes Studio has no public build yet, so its card shows a
+`note` instead of links. The other two demos are built copies committed under
+`projects/`, so they are served from this same domain:
 
 | Path | Source repo |
 | --- | --- |

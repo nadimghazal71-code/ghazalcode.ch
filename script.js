@@ -167,6 +167,7 @@ function renderProjects() {
           <div class="project-links">
             ${p.demo ? `<a href="${p.demo}" class="project-link project-link--demo" target="_blank" rel="noopener">${c.demoLabel}</a>` : ""}
             ${p.repo ? `<a href="${p.repo}" class="project-link" target="_blank" rel="noopener">${c.repoLabel}</a>` : ""}
+            ${p.note ? `<span class="project-note">${p.note}</span>` : ""}
           </div>
         </div>
       </div>
