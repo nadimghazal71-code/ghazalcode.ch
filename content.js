@@ -154,11 +154,12 @@ const CONTENT = {
         },
         {
           title: "Five Minutes Studio",
-          description: "A browser studio for producing the low-poly animated comedy shorts of Hayda Ghalat, built with Claude. Each vertical 9:16 episode is a three.js scene in a retro PS1 style with Arabic subtitles, driven by an editable timeline for camera, acting and subtitles: scrub it, retime scenes, add a narration track and export the finished video at 1080 × 1920.",
-          tags: ["Claude", "React", "three.js", "WebGL", "Video export"],
+          description: "A browser studio for producing the low-poly animated comedy shorts of Hayda Ghalat, built with Claude. Each vertical 9:16 episode is a three.js scene in a retro PS1 style with Arabic subtitles, driven by an editable timeline for camera, acting and subtitles: scrub it, retime scenes, add a voice-over and export the finished video. Characters, sets and sound are all procedural, and it installs as an offline app.",
+          tags: ["Claude", "React", "TypeScript", "Three.js", "React Three Fiber"],
           image: "assets/project-five-minutes-studio.png",
           imageAlt: "A video editor with a phone-sized preview of a low-poly character, and a timeline of scenes, narration and subtitles",
-          note: "Standalone app coming soon"
+          demo: "https://fiveminutestudio.ghazalcode.ch/",
+          repo: "https://github.com/nadimghazal71-code/five-minutes-studio"
         },
         {
           title: "Deutsch Trainer — A1, A2 & B1",
@@ -331,11 +332,12 @@ const CONTENT = {
         },
         {
           title: "Five Minutes Studio",
-          description: "Ein Browser-Studio für die animierten Low-Poly-Comedy-Kurzvideos von Hayda Ghalat, entwickelt mit Claude. Jede Episode im Hochformat 9:16 ist eine three.js-Szene im Retro-PS1-Look mit arabischen Untertiteln, gesteuert über eine bearbeitbare Timeline für Kamera, Figuren und Untertitel: durchspulen, Szenen neu timen, Sprachaufnahme hinzufügen und das fertige Video in 1080 × 1920 exportieren.",
-          tags: ["Claude", "React", "three.js", "WebGL", "Videoexport"],
+          description: "Ein Browser-Studio für die animierten Low-Poly-Comedy-Kurzvideos von Hayda Ghalat, entwickelt mit Claude. Jede Episode im Hochformat 9:16 ist eine three.js-Szene im Retro-PS1-Look mit arabischen Untertiteln, gesteuert über eine bearbeitbare Timeline für Kamera, Figuren und Untertitel: durchspulen, Szenen neu timen, Sprachaufnahme hinzufügen und das fertige Video exportieren. Figuren, Kulissen und Sound sind komplett prozedural erzeugt, und das Studio lässt sich als Offline-App installieren.",
+          tags: ["Claude", "React", "TypeScript", "Three.js", "React Three Fiber"],
           image: "assets/project-five-minutes-studio.png",
           imageAlt: "Ein Video-Editor mit Handy-Vorschau einer Low-Poly-Figur und einer Timeline aus Szenen, Sprachaufnahme und Untertiteln",
-          note: "Eigenständige App folgt in Kürze"
+          demo: "https://fiveminutestudio.ghazalcode.ch/",
+          repo: "https://github.com/nadimghazal71-code/five-minutes-studio"
         },
         {
           title: "Deutsch Trainer — A1, A2 & B1",
