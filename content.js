@@ -55,12 +55,6 @@ function portfolio(de) {
         ]
       },
       {
-        id: 'studio', name: 'Five Minutes Studio', demo: 'https://fiveminutestudio.ghazalcode.ch/',
-        source: github + '/five-minutes-studio', tools: ['React', 'TypeScript', 'Three.js', 'React Three Fiber'],
-        text: t('I built a browser editor for my Lebanese Arabic comedy shorts. I can scrub through a 3D scene, adjust the camera and time Arabic subtitles to my voice-over before exporting the video.',
-                'Für meine Comedy-Clips auf Libanesisch-Arabisch habe ich einen Animationseditor entwickelt. Im Browser kann ich durch eine 3D-Szene navigieren, die Kamera steuern und arabische Untertitel auf meine Tonspur abstimmen.'),
-      },
-      {
         id: 'deutsch', name: 'Deutsch Trainer', demo: '/projects/deutsch/',
         source: github + '/a2-deutsch-app', tools: ['JavaScript', 'React Native', 'Expo'],
         text: t('I made this vocabulary trainer to practise German. The web and mobile apps cover over 3,200 words from A1 to B1. Each level schedules its own reviews so I can revisit earlier vocabulary as I progress.',

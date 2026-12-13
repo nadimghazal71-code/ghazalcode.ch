@@ -5,7 +5,7 @@ import portfolio from '../content.js';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const site = 'https://ghazalcode.ch';
-const version = '20261213c';
+const version = '20261213d';
 const email = 'nadimghazal71@gmail.com';
 const paths = {
   down: 'M12 4v16m-7-7 7 7 7-7',
@@ -51,8 +51,8 @@ function render(de) {
     </div>
   </div>`;
 
-  function project(item, i) {
-    const image = i === 0 ? trial : i === 1 ?
+  function project(item) {
+    const image = item.id === 'qr-bill' ? trial : item.id === 'schoolbridge' ?
       `<div class="school">
         <img loading="lazy" src="/assets/project-schoolbridge.png" width="760" height="320" alt="${t('Gradebook illustration with desktop and mobile views','Illustration der Notenübersicht auf Desktop und Smartphone')}">
         <div class="views" hidden>
@@ -66,24 +66,23 @@ function render(de) {
           </div>
         </div>
       </div>` :
-      i === 2 ?
-      `<video width="1080" height="760" controls muted playsinline preload="none" poster="/assets/studio-poster.jpg" src="/assets/studio.mp4"
-        aria-label="${t('Silent preview of the animation editor playing a scene with two characters and Arabic subtitles','Stumme Vorschau des Animationseditors mit zwei Figuren und arabischen Untertiteln')}"></video>` :
-      `<img loading="lazy" src="/assets/project-deutsch.png" width="760" height="320" alt="${item.alt}">
-      <div class="word" hidden>
-        <span>A2 · ${t('Flashcard','Lernkarte')}</span>
-        <strong lang="de">die Ausbildung</strong>
-        <output lang="en" aria-live="polite">•••</output>
-        <div>
-          <button id="reveal">${t('Reveal','Aufdecken')}</button>
-          <button id="next">${t('Next card','Weiter')} →</button>
+      `<div class="trainer">
+        <img loading="lazy" src="/assets/project-deutsch.png" width="760" height="320" alt="${item.alt}">
+        <div class="word" hidden>
+          <span>A2 · ${t('Flashcard','Lernkarte')}</span>
+          <strong lang="de">die Ausbildung</strong>
+          <output lang="en" aria-live="polite">•••</output>
+          <div>
+            <button id="reveal">${t('Reveal','Aufdecken')}</button>
+            <button id="next">${t('Next card','Weiter')} →</button>
+          </div>
         </div>
       </div>`;
     const study = item.study ? `<details id="${item.id}-case-study">
-      <summary>${t('Case study','Fallstudie')}<span>${i===0 ? t('Shared validation','Gemeinsame Prüfregeln') : t('Student access','Zugriffsrechte')}</span>${icon('plus')}</summary>
+      <summary>${t('Case study','Fallstudie')}<span>${item.id === 'qr-bill' ? t('Shared validation','Gemeinsame Prüfregeln') : t('Student access','Zugriffsrechte')}</span>${icon('plus')}</summary>
       <div class="explain">${item.study.map(([title,body])=>`<div><h4>${title}</h4><p>${body}</p></div>`).join('')}</div>
     </details>` : '';
-    return `<article id="${item.id}" class="${i<2?'feature':'small'}">
+    return `<article id="${item.id}" class="feature">
       <div class="copy">
         <h3>${item.name}</h3>
         <div class="tags">${item.tools.map(a=>`<span>${a}</span>`).join('')}</div>

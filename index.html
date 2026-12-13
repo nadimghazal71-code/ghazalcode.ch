@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/poppins.css">
-<link rel="stylesheet" href="/style.css?v=20261213c">
-<script src="/script.js?v=20261213c" defer></script>
+<link rel="stylesheet" href="/style.css?v=20261213d">
+<script src="/script.js?v=20261213d" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -130,22 +130,7 @@
       <div class="explain"><div><h4>The missing records</h4><p>Newly invited students could sign in but could not see their own grades and attendance.</p></div><div><h4>The fix</h4><p>I fixed the link between the new account and its student profile so the portal could find the right records.</p></div><div><h4>Two regression checks</h4><p>I added tests for both sides of the permission rule. A student can view their own records and cannot access another student’s data.</p></div></div>
     </details>
     </article>
-<article id="studio" class="small">
-      <div class="copy">
-        <h3>Five Minutes Studio</h3>
-        <div class="tags"><span>React</span><span>TypeScript</span><span>Three.js</span><span>React Three Fiber</span></div>
-        <p>I built a browser editor for my Lebanese Arabic comedy shorts. I can scrub through a 3D scene, adjust the camera and time Arabic subtitles to my voice-over before exporting the video.</p>
-
-        <div class="actions">
-          <a class="button" href="https://fiveminutestudio.ghazalcode.ch/" aria-label="Five Minutes Studio · Try the demo">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-          <a class="source" href="https://github.com/nadimghazal71-code/five-minutes-studio" aria-label="Five Minutes Studio · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View code</a>
-        </div>
-      </div>
-      <div class="visual"><video width="1080" height="760" controls muted playsinline preload="none" poster="/assets/studio-poster.jpg" src="/assets/studio.mp4"
-        aria-label="Silent preview of the animation editor playing a scene with two characters and Arabic subtitles"></video></div>
-
-    </article>
-<article id="deutsch" class="small">
+<article id="deutsch" class="feature">
       <div class="copy">
         <h3>Deutsch Trainer</h3>
         <div class="tags"><span>JavaScript</span><span>React Native</span><span>Expo</span></div>
@@ -156,14 +141,16 @@
           <a class="source" href="https://github.com/nadimghazal71-code/a2-deutsch-app" aria-label="Deutsch Trainer · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View code</a>
         </div>
       </div>
-      <div class="visual"><img loading="lazy" src="/assets/project-deutsch.png" width="760" height="320" alt="Vocabulary card for “die Ausbildung” and its English translation">
-      <div class="word" hidden>
-        <span>A2 · Flashcard</span>
-        <strong lang="de">die Ausbildung</strong>
-        <output lang="en" aria-live="polite">•••</output>
-        <div>
-          <button id="reveal">Reveal</button>
-          <button id="next">Next card →</button>
+      <div class="visual"><div class="trainer">
+        <img loading="lazy" src="/assets/project-deutsch.png" width="760" height="320" alt="Vocabulary card for “die Ausbildung” and its English translation">
+        <div class="word" hidden>
+          <span>A2 · Flashcard</span>
+          <strong lang="de">die Ausbildung</strong>
+          <output lang="en" aria-live="polite">•••</output>
+          <div>
+            <button id="reveal">Reveal</button>
+            <button id="next">Next card →</button>
+          </div>
         </div>
       </div></div>
 
