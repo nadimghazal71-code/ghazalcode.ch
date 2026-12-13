@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/poppins.css">
-<link rel="stylesheet" href="/style.css?v=20261213d">
-<script src="/script.js?v=20261213d" defer></script>
+<link rel="stylesheet" href="/style.css?v=20261213e">
+<script src="/script.js?v=20261213e" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -132,28 +132,59 @@
     </article>
 <article id="deutsch" class="feature">
       <div class="copy">
-        <h3>Deutsch Trainer</h3>
-        <div class="tags"><span>JavaScript</span><span>React Native</span><span>Expo</span></div>
-        <p>I made this vocabulary trainer to practise German. The web and mobile apps cover over 3,200 words from A1 to B1. Each level schedules its own reviews so I can revisit earlier vocabulary as I progress.</p>
-
+        <h3>Deutsch lernen</h3>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>Python</span><span>IndexedDB</span></div>
+        <p>I built this web app to practise German offline. It schedules vocabulary reviews based on how well I remember each word and generates grammar exercises from real German sentences.</p>
+        <div class="evidence"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> 2,000 words and 33 grammar topics · No sign-up</div>
         <div class="actions">
-          <a class="button" href="/projects/deutsch/" aria-label="Deutsch Trainer · Try the demo">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-          <a class="source" href="https://github.com/nadimghazal71-code/a2-deutsch-app" aria-label="Deutsch Trainer · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View code</a>
+          <a class="button" href="https://deutsch-lernen-demo.deutsch-lernen.workers.dev/" aria-label="Deutsch lernen · Try the demo">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="source" href="https://github.com/nadimghazal71-code/Deutsch-App" aria-label="Deutsch lernen · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View code</a>
         </div>
       </div>
-      <div class="visual"><div class="trainer">
-        <img loading="lazy" src="/assets/project-deutsch.png" width="760" height="320" alt="Vocabulary card for “die Ausbildung” and its English translation">
-        <div class="word" hidden>
-          <span>A2 · Flashcard</span>
-          <strong lang="de">die Ausbildung</strong>
-          <output lang="en" aria-live="polite">•••</output>
-          <div>
-            <button id="reveal">Reveal</button>
-            <button id="next">Next card →</button>
-          </div>
-        </div>
-      </div></div>
+      <div class="visual"><div class="grammar">
+        <noscript><strong lang="de">Er hat weder ein Auto noch ein Velo.</strong></noscript>
 
+          <div class="exercise" hidden data-answer="noch">
+            <div class="lesson"><span>B1 · Grammar</span> 1 / 3</div>
+            <strong lang="de" tabindex="-1">Er hat weder ein Auto ___ ein Velo.</strong>
+            <div class="choices" role="group" aria-label="Choose the missing word">
+              <button lang="de">oder</button><button lang="de">noch</button><button lang="de">sondern</button><button lang="de">aber</button>
+            </div>
+            <div class="feedback">
+              <output aria-live="polite" data-ok="Correct" data-retry="Try again">Choose the missing word</output>
+              <span lang="de" hidden>weder … noch</span>
+              <button hidden>Next →</button>
+            </div>
+          </div>
+          <div class="exercise" hidden data-answer="sowohl">
+            <div class="lesson"><span>B1 · Grammar</span> 2 / 3</div>
+            <strong lang="de" tabindex="-1">Ich mag ___ Katzen als auch Hunde.</strong>
+            <div class="choices" role="group" aria-label="Choose the missing word">
+              <button lang="de">weder</button><button lang="de">sowohl</button><button lang="de">entweder</button><button lang="de">zwar</button>
+            </div>
+            <div class="feedback">
+              <output aria-live="polite" data-ok="Correct" data-retry="Try again">Choose the missing word</output>
+              <span lang="de" hidden>sowohl … als auch</span>
+              <button hidden>Next →</button>
+            </div>
+          </div>
+          <div class="exercise" hidden data-answer="oder">
+            <div class="lesson"><span>B1 · Grammar</span> 3 / 3</div>
+            <strong lang="de" tabindex="-1">Wir fahren entweder mit dem Zug ___ mit dem Bus.</strong>
+            <div class="choices" role="group" aria-label="Choose the missing word">
+              <button lang="de">oder</button><button lang="de">noch</button><button lang="de">als auch</button><button lang="de">aber</button>
+            </div>
+            <div class="feedback">
+              <output aria-live="polite" data-ok="Correct" data-retry="Try again">Choose the missing word</output>
+              <span lang="de" hidden>entweder … oder</span>
+              <button hidden>Restart →</button>
+            </div>
+          </div>
+      </div></div>
+      <details id="deutsch-case-study">
+      <summary>Case study<span>Learning offline</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+      <div class="explain"><div><h4>Building the word list</h4><p>I wrote a Python script that pairs frequent words from Tatoeba sentences with definitions, plurals and verb forms from Wiktionary.</p></div><div><h4>Studying without a signal</h4><p>A service worker saves the app and its exercises on the device. The demo stores progress in IndexedDB, so learners can pick up where they left off in the same browser.</p></div><div><h4>Choosing what comes next</h4><p>After each flashcard, the learner rates how hard it was to recall. I use the FSRS algorithm to calculate when that word should come up again.</p></div></div>
+    </details>
     </article></div>
   </section>
   <section id="experience">

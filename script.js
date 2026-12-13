@@ -114,19 +114,43 @@ function preview() {
   selector('#reset').onclick = () => { amount.value = amount.defaultValue; check(); };
   check();
 
-  // Three A2 examples, independent of the learner's saved progress.
-  const words = [['die Ausbildung','training / apprenticeship'], ['die Ahnung','idea / clue / notion'], ['abschließen','to lock / to complete']];
-  let index = 0;
-  const card = selector('.word');
-  card.previousElementSibling.hidden = true;
-  card.hidden = false;
-  const answer = card.querySelector('output');
-  selector('#reveal').onclick = () => { answer.textContent = words[index][1]; };
-  selector('#next').onclick = () => {
-    index = (index + 1) % words.length;
-    card.querySelector('strong').textContent = words[index][0];
-    answer.textContent = '•••';
-  };
+  // The preview is independent of progress in the live app.
+  const exercises = document.querySelectorAll('.exercise');
+  exercises[0].hidden = false;
+  exercises.forEach((exercise, index) => {
+    const choices = exercise.querySelectorAll('.choices button');
+    const output = exercise.querySelector('output');
+    const pair = exercise.querySelector('.feedback span');
+    const next = exercise.querySelector('.feedback button');
+    const question = exercise.querySelector('strong');
+    const sentence = question.textContent;
+    for (const button of choices) {
+      button.onclick = () => {
+        const correct = button.textContent === exercise.dataset.answer;
+        button.className = correct ? 'right' : 'wrong';
+        output.textContent = correct ? output.dataset.ok : output.dataset.retry;
+        if (!correct) return;
+        question.textContent = sentence.replace('___', exercise.dataset.answer);
+        for (const choice of choices) choice.disabled = true;
+        pair.hidden = next.hidden = false;
+        next.focus({ preventScroll: true });
+      };
+    }
+    const initial = output.textContent;
+    next.onclick = () => {
+      exercise.hidden = true;
+      question.textContent = sentence;
+      output.textContent = initial;
+      pair.hidden = next.hidden = true;
+      for (const choice of choices) {
+        choice.disabled = false;
+        choice.className = '';
+      }
+      const following = exercises[(index + 1) % exercises.length];
+      following.hidden = false;
+      following.querySelector('strong').focus({ preventScroll: true });
+    };
+  });
 
   const views = selector('.views');
   views.hidden = false;

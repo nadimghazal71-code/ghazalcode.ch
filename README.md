@@ -17,4 +17,4 @@ Check /, /de/, /#projects, /?lang=de#projects and /de/#schoolbridge-case-study. 
 
 The two CVs in assets are the English and German frontend downloads. Keep the source documents private. When updating the portfolio, keep the CV links, location and language levels consistent. Each social card is a 1200 × 630 JPEG.
 
-The QR amount field demonstrates one rule. The full studio lives at /projects/qr-bill/ and the source is at [swiss-qr-bill-studio](https://github.com/nadimghazal71-code/swiss-qr-bill-studio). The German trainer at /projects/deutsch/ is a copy of [a2-deutsch-app](https://github.com/nadimghazal71-code/a2-deutsch-app). SchoolBridge is hosted on its own subdomain.
+The QR amount field demonstrates one rule. The full studio lives at /projects/qr-bill/ and the source is at [swiss-qr-bill-studio](https://github.com/nadimghazal71-code/swiss-qr-bill-studio). [Deutsch lernen](https://github.com/nadimghazal71-code/Deutsch-App) has a public demo on Cloudflare. The build also redirects the previous /projects/deutsch/ link there. The portfolio exercise uses three questions from its B1 lesson on paired conjunctions. SchoolBridge is hosted on its own subdomain.

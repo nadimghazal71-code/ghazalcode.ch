@@ -5,7 +5,7 @@ import portfolio from '../content.js';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const site = 'https://ghazalcode.ch';
-const version = '20261213d';
+const version = '20261213e';
 const email = 'nadimghazal71@gmail.com';
 const paths = {
   down: 'M12 4v16m-7-7 7 7 7-7',
@@ -66,20 +66,24 @@ function render(de) {
           </div>
         </div>
       </div>` :
-      `<div class="trainer">
-        <img loading="lazy" src="/assets/project-deutsch.png" width="760" height="320" alt="${item.alt}">
-        <div class="word" hidden>
-          <span>A2 · ${t('Flashcard','Lernkarte')}</span>
-          <strong lang="de">die Ausbildung</strong>
-          <output lang="en" aria-live="polite">•••</output>
-          <div>
-            <button id="reveal">${t('Reveal','Aufdecken')}</button>
-            <button id="next">${t('Next card','Weiter')} →</button>
-          </div>
-        </div>
+      `<div class="grammar">
+        <noscript><strong lang="de">Er hat weder ein Auto noch ein Velo.</strong></noscript>
+        ${item.questions.map(([sentence, options, answer, pair], index) => `
+          <div class="exercise" hidden data-answer="${answer}">
+            <div class="lesson"><span>B1 · ${t('Grammar','Grammatik')}</span> ${index + 1} / ${item.questions.length}</div>
+            <strong lang="de" tabindex="-1">${sentence}</strong>
+            <div class="choices" role="group" aria-label="${t('Choose the missing word','Fehlendes Wort wählen')}">
+              ${options.map(word => `<button lang="de">${word}</button>`).join('')}
+            </div>
+            <div class="feedback">
+              <output aria-live="polite" data-ok="${t('Correct','Richtig')}" data-retry="${t('Try again','Noch einmal versuchen')}">${t('Choose the missing word','Wählen Sie das fehlende Wort')}</output>
+              <span lang="de" hidden>${pair}</span>
+              <button hidden>${index === item.questions.length-1 ? t('Restart','Neustart') : t('Next','Weiter')} →</button>
+            </div>
+          </div>`).join('')}
       </div>`;
     const study = item.study ? `<details id="${item.id}-case-study">
-      <summary>${t('Case study','Fallstudie')}<span>${item.id === 'qr-bill' ? t('Shared validation','Gemeinsame Prüfregeln') : t('Student access','Zugriffsrechte')}</span>${icon('plus')}</summary>
+      <summary>${t('Case study','Fallstudie')}<span>${item.studyTitle}</span>${icon('plus')}</summary>
       <div class="explain">${item.study.map(([title,body])=>`<div><h4>${title}</h4><p>${body}</p></div>`).join('')}</div>
     </details>` : '';
     return `<article id="${item.id}" class="feature">
@@ -225,3 +229,18 @@ function render(de) {
 mkdirSync('de',{recursive:true});
 writeFileSync('index.html', render(false).replace(/ +$/gm, ''));
 writeFileSync('de/index.html', render(true).replace(/ +$/gm, ''));
+
+// Keep previously shared demo links working.
+const demo = portfolio(false).projects.find(item => item.id === 'deutsch').demo;
+writeFileSync('projects/deutsch/index.html', `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=${demo}">
+<link rel="canonical" href="${demo}">
+<title>Deutsch lernen</title>
+</head>
+<body><a href="${demo}">Deutsch lernen · Demo öffnen</a></body>
+</html>
+`);

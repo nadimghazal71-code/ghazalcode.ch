@@ -25,6 +25,7 @@ function portfolio(de) {
         text: t('Create a Swiss QR-bill and see which payment details need fixing as you type. The form and HTTP API share one TypeScript library for checking IBANs, references and amounts.',
                 'Schweizer QR-Rechnungen erstellen und Fehler direkt bei der Eingabe erkennen. Formular und HTTP-API prüfen IBANs, Referenzen und Beträge mit derselben TypeScript-Bibliothek.'),
         evidence: t('119 automated tests for validation and the API', '119 automatisierte Tests für Prüfregeln und API'),
+        studyTitle: t('Shared validation','Gemeinsame Prüfregeln'),
         study: [
           [t('Why share the rules?', 'Warum gemeinsame Prüfregeln?'),
            t('If two copies of a rule drift apart, the API can reject a reference the form accepted. I put the rules in one package that both applications use.',
@@ -42,6 +43,7 @@ function portfolio(de) {
         tools: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
         text: t('I built a school portal prototype for grades, attendance and parent messages. It supports English, French and Arabic, including right-to-left layouts. The demo uses fictional schools and students.',
                 'Mein Schulportal für Noten, Absenzen und Elternnachrichten unterstützt Englisch, Französisch und Arabisch, auch von rechts nach links. Der Prototyp verwendet fiktive Schulen und Schülerdaten.'),
+        studyTitle: t('Student access','Zugriffsrechte'),
         study: [
           [t('The missing records', 'Fehlende Einträge'),
            t('Newly invited students could sign in but could not see their own grades and attendance.',
@@ -55,11 +57,29 @@ function portfolio(de) {
         ]
       },
       {
-        id: 'deutsch', name: 'Deutsch Trainer', demo: '/projects/deutsch/',
-        source: github + '/a2-deutsch-app', tools: ['JavaScript', 'React Native', 'Expo'],
-        text: t('I made this vocabulary trainer to practise German. The web and mobile apps cover over 3,200 words from A1 to B1. Each level schedules its own reviews so I can revisit earlier vocabulary as I progress.',
-                'Zum Deutschlernen habe ich einen Vokabeltrainer mit über 3’200 Wörtern von A1 bis B1 entwickelt. Jede Stufe hat ihren eigenen Wiederholungsplan. So kann ich frühere Wörter im Browser oder auf dem Smartphone auffrischen.'),
-        alt: t('Vocabulary card for “die Ausbildung” and its English translation', 'Lernkarte mit dem Wort „die Ausbildung“ und seiner englischen Übersetzung')
+        id: 'deutsch', name: 'Deutsch lernen', demo: 'https://deutsch-lernen-demo.deutsch-lernen.workers.dev/',
+        source: github + '/Deutsch-App', tools: ['React', 'TypeScript', 'Python', 'IndexedDB'],
+        text: t('I built this web app to practise German offline. It schedules vocabulary reviews based on how well I remember each word and generates grammar exercises from real German sentences.',
+                'Ich habe diese Web-App entwickelt, um offline Deutsch zu üben. Sie plant Wiederholungen danach, wie gut ich ein Wort kenne, und erstellt Grammatikübungen aus echten deutschen Sätzen.'),
+        evidence: t('2,000 words and 33 grammar topics · No sign-up', '2’000 Wörter und 33 Grammatikthemen · Ohne Anmeldung'),
+        studyTitle: t('Learning offline', 'Offline lernen'),
+        study: [
+          [t('Building the word list', 'Die Wortliste erstellen'),
+           t('I wrote a Python script that pairs frequent words from Tatoeba sentences with definitions, plurals and verb forms from Wiktionary.',
+             'Mein Python-Skript verknüpft häufige Wörter aus Tatoeba-Sätzen mit Bedeutungen, Pluralformen und Verbformen aus Wiktionary.')],
+          [t('Studying without a signal', 'Ohne Empfang üben'),
+           t('A service worker saves the app and its exercises on the device. The demo stores progress in IndexedDB, so learners can pick up where they left off in the same browser.',
+             'Ein Service Worker speichert die App und die Übungen auf dem Gerät. Die Demo sichert den Lernstand in IndexedDB. So kann man im selben Browser weiterlernen.')],
+          [t('Choosing what comes next', 'Die nächste Wiederholung'),
+           t('After each flashcard, the learner rates how hard it was to recall. I use the FSRS algorithm to calculate when that word should come up again.',
+             'Nach jeder Karte bewertet man, wie schwer es war, sich an das Wort zu erinnern. Der FSRS-Algorithmus berechnet daraus den nächsten Wiederholungstermin.')]
+        ],
+        // Sample questions from Deutsch-App, app/src/grammar/topics/zweiteilig.ts
+        questions: [
+          ['Er hat weder ein Auto ___ ein Velo.', ['oder', 'noch', 'sondern', 'aber'], 'noch', 'weder … noch'],
+          ['Ich mag ___ Katzen als auch Hunde.', ['weder', 'sowohl', 'entweder', 'zwar'], 'sowohl', 'sowohl … als auch'],
+          ['Wir fahren entweder mit dem Zug ___ mit dem Bus.', ['oder', 'noch', 'als auch', 'aber'], 'oder', 'entweder … oder']
+        ]
       }
     ],
     jobs: [

@@ -239,14 +239,18 @@ footer {border-top:1px solid var(--line);padding:24px 0;justify-content:space-be
   * {transition:none!important}
   .button:hover {transform:none}
 }
-.trainer {display:grid;align-items:center;background:#211e1e;border-radius:12px;overflow:hidden}
-.word {justify-self:center;display:flex;flex-direction:column;gap:16px;align-items:center;width:84%;background:#fcf3eb;border-radius:14px;text-align:center;padding:clamp(14px,2.8vw,36px) 12px;color:#251e1c;box-shadow:0 -8px #aa9088,0 -16px #665351;margin:35px 0 24px}
-.word strong {font-size:clamp(19px,2.1vw,32px);line-height:1.28}
-.word span {font-size:13px;color:#805146;font-weight:600}
-.word output {font-size:15px}
-.word button {color:white;border-radius:8px;background:#45332f;font-size:13px;padding:10px;min-height:44px}
-.word div {display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.word button:hover {background:#75534a}
-@media(max-width:680px) {
-  .word {gap:9px}
-}
+.grammar {padding:clamp(16px,2.2vw,28px);border-radius:14px;color-scheme:light;color:#1b1a2e;background:linear-gradient(120deg,#eee9ff,#fff4fa)}
+.lesson,.feedback {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:500}
+.lesson {justify-content:space-between;color:#5f5676}
+.lesson span {color:#5538b7;background:#e4dcff;padding:4px 11px;border-radius:16px;font-weight:600}
+.grammar strong {display:block;font-size:clamp(18px,1.65vw,22px);line-height:1.4;margin:18px 0;min-height:2.8em;font-weight:600}
+.choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grammar button {min-height:44px;background:white;border-radius:10px;border:1px solid #d4cdec;font-size:14px;font-weight:600;color:#332d50}
+.choices button:hover:enabled {border-color:#6946dd;color:#5538b7}
+.choices button.wrong {background:#ffeaec;border-color:#bd3757;color:#982143}
+.choices button.right {background:#ddfaed;border-color:#158050;color:#096640}
+.choices button:disabled {cursor:default}
+.feedback {margin-top:12px;color:#554c70;min-height:44px}
+.feedback span {font-weight:600;color:#096640}
+.feedback button {margin-left:auto;padding:0 12px;background:#5e3cd9;color:white}
+.feedback button:hover {background:#4526bc}
