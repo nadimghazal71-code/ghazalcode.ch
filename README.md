@@ -1,77 +1,20 @@
-# ghazalcode.ch
+# Nadim Ghazal · ghazalcode.ch
 
-Personal site and portfolio of Nadim Ghazal — React developer, Zurich.
+A bilingual frontend portfolio on GitHub Pages. The root of main is published directly. Keep CNAME and .nojekyll.
 
-Static: plain HTML, CSS and JavaScript, no build step and no dependencies.
-Served by GitHub Pages at [ghazalcode.ch](https://ghazalcode.ch).
+## Editing and preview
 
-## Editing the content
+Edit the paired English and Swiss German text in [content.js](content.js) and the HTML template in [scripts/build.mjs](scripts/build.mjs). The template writes both index.html and de/index.html. Commit both outputs. No npm install or client framework is required.
 
-All wording lives in [`content.js`](content.js), once per language:
-`CONTENT.en` and `CONTENT.de` have the same shape — nav labels, hero text,
-about, skills, languages, experience, education, projects and contact.
-`script.js` renders the active language into the placeholder elements in
-`index.html`.
-
-English is the default. The EN/DE button in the navbar switches language and
-the choice is remembered; `?lang=de` links straight to the German version.
-
-**To change any text on the site, edit `content.js` — in both languages.** You
-should not need to touch `index.html` or `script.js` unless you are adding a new
-kind of section.
-
-Adding a project is one entry in `CONTENT.en.projects.items` and its
-translation in `CONTENT.de.projects.items`:
-
-```js
-{
-  title: "…",
-  description: "…",
-  tags: ["React", "TypeScript"],
-  demo: "projects/slug/",                     // optional
-  repo: "https://github.com/user/repo",       // optional
-  note: "Coming soon"                         // optional, shown when there is no link
-}
+```sh
+node scripts/build.mjs
+python3 -m http.server 8000
 ```
 
-Either link may be omitted and that button simply won't render.
+Check /, /de/, /#projects, /?lang=de#projects and /de/#schoolbridge-case-study. The generated pages have separate share cards and work without JavaScript. script.js adds language switching, contact form submission, and sample interactions. Increment the version in the generator when changing CSS or JS. The contact form uses FormSubmit. Mock its response for tests.
 
-## Contact form
+## Public assets
 
-The site is static, so the form posts to a relay service which forwards the
-message by email. The endpoint is `CONTENT.contact.form.endpoint` in
-`content.js` — swapping it for Formspree or Web3Forms needs no other change.
+The two CVs in assets are the English and German frontend downloads. Keep the source documents private. When updating the portfolio, keep the CV links, location and language levels consistent. Each social card is a 1200 × 630 JPEG.
 
-## Live demos
-
-SchoolBridge and Five Minutes Studio are separate apps on Vercel at
-`schoolbridge.ghazalcode.ch` and `fiveminutestudio.ghazalcode.ch` (CNAME
-records in Cloudflare), so their cards only link there. The other two demos
-are built copies committed under
-`projects/`, so they are served from this same domain:
-
-| Path | Source repo |
-| --- | --- |
-| `projects/qr-bill/` | [swiss-qr-bill-studio](https://github.com/nadimghazal71-code/swiss-qr-bill-studio) — `npm run build`, then copy `packages/web/dist/` here |
-| `projects/deutsch/` | [a2-deutsch-app](https://github.com/nadimghazal71-code/a2-deutsch-app) — copy `index.html`, `app.js`, `style.css`, `vocab-data.js` |
-
-## Deploying
-
-Push to `main`. GitHub Pages publishes from the repository root; `CNAME` holds
-the custom domain and `.nojekyll` stops Pages from running the files through
-Jekyll.
-
-**After changing `style.css`, `content.js` or `script.js`, bump the `?v=`
-token on all three `<link>`/`<script>` tags in `index.html`.** GitHub Pages
-serves those files with `Cache-Control: max-age=600`, so without a new token a
-returning visitor keeps the old copy for ten minutes and it looks as though
-the deploy did nothing. Any changing string works — the date plus a letter is
-enough.
-
-## Local preview
-
-Any static server works, for example:
-
-```bash
-npx serve .
-```
+The QR amount field demonstrates one rule. The full studio lives at /projects/qr-bill/ and the source is at [swiss-qr-bill-studio](https://github.com/nadimghazal71-code/swiss-qr-bill-studio). The German trainer at /projects/deutsch/ is a copy of [a2-deutsch-app](https://github.com/nadimghazal71-code/a2-deutsch-app). SchoolBridge and Five Minutes Studio are separately hosted on their own subdomains.

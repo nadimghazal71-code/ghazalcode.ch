@@ -1,211 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Nadim Ghazal — React Developer in Zurich</title>
-<meta name="description" content="React developer based in Zurich building front-end applications with AI-assisted development. Portfolio, experience and live projects built with Claude.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+<title>Nadim Ghazal | Frontend Developer in Zurich</title>
+<meta name="description" content="Zurich-based frontend developer working with React and TypeScript. Explore my banking experience, document tools and live Swiss QR-Bill Studio demo.">
 <meta name="author" content="Nadim Ghazal">
+<meta name="theme-color" content="#0c1121">
 <link rel="canonical" href="https://ghazalcode.ch/">
-<meta name="theme-color" content="#0f1020">
-
-<!-- Link previews on LinkedIn, WhatsApp, Slack and X -->
+<link rel="alternate" hreflang="en" href="https://ghazalcode.ch/">
+<link rel="alternate" hreflang="de-CH" href="https://ghazalcode.ch/de/">
+<link rel="alternate" hreflang="x-default" href="https://ghazalcode.ch/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nadim Ghazal">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:title" content="Nadim Ghazal | Frontend Developer in Zurich">
+<meta property="og:description" content="Zurich-based frontend developer working with React and TypeScript. Explore my banking experience, document tools and live Swiss QR-Bill Studio demo.">
 <meta property="og:url" content="https://ghazalcode.ch/">
-<meta property="og:title" content="Nadim Ghazal — React Developer in Zurich">
-<meta property="og:description" content="React developer working AI-first with Claude. Swiss B permit, based in Zurich, immediately available.">
-<meta property="og:image" content="https://ghazalcode.ch/assets/og-image.png">
+<meta property="og:image" content="https://ghazalcode.ch/assets/portfolio-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nadim Ghazal — React Developer, Zurich">
+<meta property="og:image:alt" content="Nadim Ghazal · Frontend Developer · React &amp; TypeScript · Zurich">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-
-<!--
-  Content Security Policy. Delivered as a meta tag because GitHub Pages does
-  not allow custom response headers. Everything the page needs is served from
-  this origin; the only outbound connection is the contact form's relay.
-  Note: frame-ancestors cannot be set via meta, so clickjacking protection
-  would need real headers (i.e. a different host or a proxy in front).
--->
-<meta http-equiv="Content-Security-Policy" content="
-  default-src 'self';
-  base-uri 'none';
-  object-src 'none';
-  script-src 'self';
-  style-src 'self';
-  font-src 'self';
-  img-src 'self' data:;
-  connect-src 'self' https://formsubmit.co;
-  form-action 'self' https://formsubmit.co;
-  upgrade-insecure-requests;
-">
-
-<!-- Poppins is self-hosted: see assets/fonts/poppins.css for why -->
-<link rel="stylesheet" href="assets/fonts/poppins.css">
-<!--
-  The ?v= token is a cache buster. GitHub Pages serves these with
-  Cache-Control: max-age=600, so without it a browser keeps showing the old
-  stylesheet for ten minutes after a deploy. Bump the token whenever
-  style.css, content.js or script.js changes and every visitor gets the new
-  file on their next page load.
--->
-<link rel="stylesheet" href="style.css?v=20261211a">
+<meta name="twitter:title" content="Nadim Ghazal | Frontend Developer in Zurich">
+<meta name="twitter:description" content="Zurich-based frontend developer working with React and TypeScript. Explore my banking experience, document tools and live Swiss QR-Bill Studio demo.">
+<meta name="twitter:image" content="https://ghazalcode.ch/assets/portfolio-en.jpg">
+<meta name="twitter:image:alt" content="Nadim Ghazal · Frontend Developer · React &amp; TypeScript · Zurich">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/poppins.css">
+<link rel="stylesheet" href="/style.css?v=20261213c">
+<script src="/script.js?v=20261213c" defer></script>
 </head>
-<body>
-
-<!-- Soft glowing background shapes, purely decorative (styled in style.css) -->
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
-<div class="blob blob-3"></div>
-
-<!-- Top navigation bar: logo + section links (links are filled in by script.js from content.js) -->
-<header class="navbar">
-  <div class="nav-inner">
-    <a href="#top" class="logo">NG<span>.</span></a>
-    <nav class="nav-links" id="navLinks"></nav>
-    <div class="nav-actions">
-      <button type="button" class="lang-toggle" id="langToggle"><span class="lang-option is-active">EN</span><span class="lang-option">DE</span></button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Nadim Ghazal">NG<span>.</span><b>Nadim Ghazal</b></a>
+    <nav id="nav" aria-label="Main navigation"><a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/nadimghazal71-code"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-3.5c0-1 .2-1.6.6-2C6 16 3.5 14.8 3.5 9.9q0-2 1.4-3.4Q4 4.4 5 2.5q1.7 0 4 1.5a12 12 0 0 1 6 0q2.3-1.5 4-1.5 1 1.9.1 4 1.4 1.4 1.4 3.4c0 4.9-2.5 6.1-6.1 6.6.4.4.6 1 .6 2V22M9 19q-4 1-5-1.5l-2-2"/></svg> GitHub</a></nav>
+    <div class="switch">
+      <a lang="en" href="/?lang=en" aria-current="true">EN</a>
+      <a lang="de" href="/de/" >DE</a>
     </div>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </header>
-
-<main>
-
-  <!--
-    All the empty elements below (id="...") are text/content placeholders.
-    Their actual wording lives in content.js — script.js reads that file
-    and fills these elements in when the page loads. To change any text
-    on the site, edit content.js, not this file. IDs must stay in sync
-    with the ones referenced in script.js.
-  -->
-
-  <!-- Hero: name, tagline, CTA button, contact icons -->
-  <section id="top" class="hero">
-    <div class="hero-content">
-      <p class="eyebrow" id="heroEyebrow"></p>
-      <h1 id="heroName">Nadim Ghazal</h1>
-      <h2 class="role" id="heroRole"></h2>
-      <p class="hero-text" id="heroTagline"></p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary" id="heroContactBtn"></a>
-      </div>
-      <div class="socials">
-        <a href="mailto:nadimghazal71@gmail.com" aria-label="Email">✉️</a>
-        <a href="tel:+41767948518" aria-label="Phone">📞</a>
-        <a href="https://www.linkedin.com/in/nadimghazal71/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-      </div>
+<main id="main" class="wrap">
+  <section id="about" class="hero">
+    <div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Based in Zurich, Switzerland</div>
+    <h1>Nadim Ghazal</h1>
+    <div class="role">Frontend Developer <span>React &amp; TypeScript</span></div>
+    <p>I built and tested web and mobile banking interfaces at Lyst Technologies. As a freelancer, I developed reusable React components for a document editor and worked on PDF generators.</p>
+    <div class="permit"><i aria-hidden="true"></i> Swiss B permit · No sponsorship required</div>
+    <div class="actions">
+      <a class="button primary" href="#projects">View projects <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+      <a class="button outline" download href="/assets/Nadim_Ghazal_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download CV <small>PDF</small></a>
     </div>
-    <div class="hero-visual">
-      <div class="avatar-frame">
-        <!-- WebP for browsers that take it (16 KB), JPEG fallback (26 KB) -->
-        <picture>
-          <source srcset="assets/photo-nadim.webp" type="image/webp">
-          <img src="assets/photo-nadim.jpg" alt="Nadim Ghazal" class="avatar-photo"
-               width="520" height="520" fetchpriority="high">
-        </picture>
-      </div>
+    <div class="portrait">
+      <picture><source srcset="/assets/photo-nadim.webp" type="image/webp">
+        <img fetchpriority="high" src="/assets/photo-nadim.jpg" width="520" height="520" alt="Nadim Ghazal">
+      </picture>
     </div>
   </section>
-
-  <!-- About: bio paragraph + personal details grid (nationality, address, contact, etc.) -->
-  <section id="about" class="section">
-    <div class="section-head">
-      <span class="tag" id="aboutTag"></span>
-      <h2 id="aboutHeading"></h2>
-    </div>
-    <div class="about-grid">
-      <p class="about-text" id="aboutBio"></p>
-      <div class="info-grid" id="aboutInfo"></div>
-    </div>
-  </section>
-
-  <!-- Skills: category cards (Frontend, Reporting, Backend/DB, Tools) -->
-  <section id="skills" class="section">
-    <div class="section-head">
-      <span class="tag" id="skillsTag"></span>
-      <h2 id="skillsHeading"></h2>
-    </div>
-    <div class="skills-grid" id="skillsGrid"></div>
-  </section>
-
-  <!-- Languages: spoken languages with proficiency bars -->
-  <section id="languages" class="section">
-    <div class="section-head">
-      <span class="tag" id="languagesTag"></span>
-      <h2 id="languagesHeading"></h2>
-    </div>
-    <div class="languages-grid" id="languagesGrid"></div>
-  </section>
-
-  <!-- Experience: work history timeline -->
-  <section id="experience" class="section">
-    <div class="section-head">
-      <span class="tag" id="experienceTag"></span>
-      <h2 id="experienceHeading"></h2>
-    </div>
-    <div class="timeline" id="experienceTimeline"></div>
-  </section>
-
-  <!-- Education: degrees / certificates timeline -->
-  <section id="education" class="section">
-    <div class="section-head">
-      <span class="tag" id="educationTag"></span>
-      <h2 id="educationHeading"></h2>
-    </div>
-    <div class="timeline" id="educationTimeline"></div>
-  </section>
-
-  <!-- Projects: cards are built from CONTENT.projects.items in content.js -->
-  <section id="projects" class="section">
-    <div class="section-head">
-      <span class="tag" id="projectsTag"></span>
-      <h2 id="projectsHeading"></h2>
-      <p class="section-intro" id="projectsIntro"></p>
-    </div>
-    <div class="projects-grid" id="projectsGrid"></div>
-  </section>
-
-  <!-- Contact: direct details (email/phone/location) + a message form that posts to the relay configured in content.js -->
-  <section id="contact" class="section contact-section">
-    <div class="section-head">
-      <span class="tag" id="contactTag"></span>
-      <h2 id="contactHeading"></h2>
-    </div>
-    <div class="contact-wrap">
-      <div class="contact-info">
-        <p class="contact-text" id="contactText"></p>
-        <ul class="contact-details" id="contactDetails"></ul>
-        <p class="contact-refs" id="contactRefs"></p>
-      </div>
-      <form class="contact-form" id="contactForm">
-        <div class="form-row">
-          <input type="text" name="name" id="formName" required>
-          <input type="email" name="email" id="formEmail" required>
+  <section id="projects">
+    <h2><span aria-hidden="true">01</span>Selected projects</h2>
+    <div class="gallery"><article id="qr-bill" class="feature">
+      <div class="copy">
+        <h3>Swiss QR-Bill Studio</h3>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>Vitest</span><span>GitHub Actions</span></div>
+        <p>Create a Swiss QR-bill and see which payment details need fixing as you type. The form and HTTP API share one TypeScript library for checking IBANs, references and amounts.</p>
+        <div class="evidence"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg> 119 automated tests for validation and the API</div>
+        <div class="actions">
+          <a class="button" href="/projects/qr-bill/" aria-label="Swiss QR-Bill Studio · Try the demo">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="source" href="https://github.com/nadimghazal71-code/swiss-qr-bill-studio" aria-label="Swiss QR-Bill Studio · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View code</a>
         </div>
-        <textarea name="message" id="formMessage" rows="5" required></textarea>
-        <!-- Spam trap: hidden from people, irresistible to bots. Handled in script.js. -->
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="honeypot">
-        <button type="submit" class="btn btn-primary" id="formSubmit"></button>
-        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </div>
+      <div class="visual"><div class="trial">
+    <img src="/assets/project-qr-bill.png" width="760" height="320" alt="Illustration of a Swiss QR-bill">
+    <div class="demo-controls" hidden>
+      <label for="amount">Sample amount (CHF)</label>
+      <div class="entry">
+        <input type="text" autocomplete="off" inputmode="decimal" maxlength="18" id="amount" value="1949.75" aria-describedby="result">
+        <button id="zero">Try CHF 0.00</button>
+        <button id="reset">Reset</button>
+      </div>
+      <div id="result" role="status" data-good="Amount is within range"
+        data-invalid="Enter an amount with up to two decimals."
+        data-low="Enter at least CHF 0.01."
+        data-high="Maximum amount is CHF 999,999,999.99."></div>
+    </div>
+  </div></div>
+      <details id="qr-bill-case-study">
+      <summary>Case study<span>Shared validation</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+      <div class="explain"><div><h4>Why share the rules?</h4><p>If two copies of a rule drift apart, the API can reject a reference the form accepted. I put the rules in one package that both applications use.</p></div><div><h4>Try an invalid amount</h4><p>Open the QR-IBAN / QRR example in the demo. Change 1949.75 to 0. The amount check fails and the form identifies the relevant rule. Restore 1949.75 to clear the error.</p></div><div><h4>How I test it</h4><p>I use published SIX examples and deliberately incorrect check digits to test the validation logic. GitHub Actions runs Vitest on pull requests.</p></div></div>
+    </details>
+    </article>
+<article id="schoolbridge" class="feature">
+      <div class="copy">
+        <h3>SchoolBridge</h3>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span></div>
+        <p>I built a school portal prototype for grades, attendance and parent messages. It supports English, French and Arabic, including right-to-left layouts. The demo uses fictional schools and students.</p>
+
+        <div class="actions">
+          <a class="button" href="https://schoolbridge.ghazalcode.ch/" aria-label="SchoolBridge · Try the demo">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+
+        </div>
+      </div>
+      <div class="visual"><div class="school">
+        <img loading="lazy" src="/assets/project-schoolbridge.png" width="760" height="320" alt="Gradebook illustration with desktop and mobile views">
+        <div class="views" hidden>
+          <div role="group" aria-label="Example views">
+            <button aria-pressed="true">Teacher</button><button aria-pressed="false">Parent</button><button aria-pressed="false">Student</button>
+          </div>
+          <div aria-live="polite">
+            <p>Enter grades and record attendance for a class.</p>
+            <p hidden>Read school messages and view a child’s attendance.</p>
+            <p hidden><bdi lang="ar" dir="rtl">علاماتي وحضوري</bdi> · My grades and attendance</p>
+          </div>
+        </div>
+      </div></div>
+      <details id="schoolbridge-case-study">
+      <summary>Case study<span>Student access</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+      <div class="explain"><div><h4>The missing records</h4><p>Newly invited students could sign in but could not see their own grades and attendance.</p></div><div><h4>The fix</h4><p>I fixed the link between the new account and its student profile so the portal could find the right records.</p></div><div><h4>Two regression checks</h4><p>I added tests for both sides of the permission rule. A student can view their own records and cannot access another student’s data.</p></div></div>
+    </details>
+    </article>
+<article id="studio" class="small">
+      <div class="copy">
+        <h3>Five Minutes Studio</h3>
+        <div class="tags"><span>React</span><span>TypeScript</span><span>Three.js</span><span>React Three Fiber</span></div>
+        <p>I built a browser editor for my Lebanese Arabic comedy shorts. I can scrub through a 3D scene, adjust the camera and time Arabic subtitles to my voice-over before exporting the video.</p>
+
+        <div class="actions">
+          <a class="button" href="https://fiveminutestudio.ghazalcode.ch/" aria-label="Five Minutes Studio · Try the demo">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="source" href="https://github.com/nadimghazal71-code/five-minutes-studio" aria-label="Five Minutes Studio · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View code</a>
+        </div>
+      </div>
+      <div class="visual"><video width="1080" height="760" controls muted playsinline preload="none" poster="/assets/studio-poster.jpg" src="/assets/studio.mp4"
+        aria-label="Silent preview of the animation editor playing a scene with two characters and Arabic subtitles"></video></div>
+
+    </article>
+<article id="deutsch" class="small">
+      <div class="copy">
+        <h3>Deutsch Trainer</h3>
+        <div class="tags"><span>JavaScript</span><span>React Native</span><span>Expo</span></div>
+        <p>I made this vocabulary trainer to practise German. The web and mobile apps cover over 3,200 words from A1 to B1. Each level schedules its own reviews so I can revisit earlier vocabulary as I progress.</p>
+
+        <div class="actions">
+          <a class="button" href="/projects/deutsch/" aria-label="Deutsch Trainer · Try the demo">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="source" href="https://github.com/nadimghazal71-code/a2-deutsch-app" aria-label="Deutsch Trainer · GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> View code</a>
+        </div>
+      </div>
+      <div class="visual"><img loading="lazy" src="/assets/project-deutsch.png" width="760" height="320" alt="Vocabulary card for “die Ausbildung” and its English translation">
+      <div class="word" hidden>
+        <span>A2 · Flashcard</span>
+        <strong lang="de">die Ausbildung</strong>
+        <output lang="en" aria-live="polite">•••</output>
+        <div>
+          <button id="reveal">Reveal</button>
+          <button id="next">Next card →</button>
+        </div>
+      </div></div>
+
+    </article></div>
+  </section>
+  <section id="experience">
+    <h2><span aria-hidden="true">02</span>Experience</h2>
+    <div class="job">
+      <div><h3>Freelance React Developer</h3><span>Oct 2024 – Jan 2026</span></div>
+      <ul><li>Built reusable React components for a browser-based document editor so different templates could share the same interface elements.</li><li>Adapted the editor’s layout for desktop and smaller screens.</li><li>Worked on PDF generators that turned the templates people edited in the browser into finished PDF documents.</li></ul>
+    </div><div class="job">
+      <div><h3>Software Developer / Technical Consultant</h3><p>Lyst Technologies · Beirut</p><span>Nov 2023 – Sep 2024</span></div>
+      <ul><li>Built web and mobile banking interfaces with JavaScript, HTML and CSS on Lyst’s proprietary platform.</li><li>Clarified requirements with project managers and banking clients, then manually tested layouts and behaviour against those specifications.</li><li>Designed BIRT reports and checked their data and formatting across multiple test scenarios.</li><li>Trained new developers in the team’s coding standards.</li></ul>
+    </div><div class="job">
+      <div><h3>Software Developer Intern</h3><p>Lyst Technologies · Beirut</p><span>Sep 2023 – Nov 2023</span></div>
+      <ul><li>Contributed to web and mobile banking interfaces and created dynamic reports in BIRT.</li></ul>
+    </div>
+  </section>
+  <section id="skills">
+    <h2><span aria-hidden="true">03</span>Skills</h2>
+    <dl><div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, Next.js, HTML, CSS, React Native</dd></div><div><dt>Testing & tools</dt><dd>Manual testing, Vitest, GitHub Actions, Git, Vite, Chrome DevTools</dd></div><div><dt>Data & reporting</dt><dd>SQL, PostgreSQL, Supabase, BIRT Report Designer, PDF generation</dd></div>
+      <div><dt>How I work</dt><dd>I use AI as a coding assistant to explore solutions and draft code, then review and test the changes myself.</dd></div>
+    </dl>
+  </section>
+  <section id="education">
+    <h2><span aria-hidden="true">04</span>Education & languages</h2>
+    <dl>
+      <div><dt>Bachelor of Computer Science</dt><dd>Lebanese International University, Beirut · June 2022</dd></div>
+      <div><dt>IT Essentials</dt><dd>Cisco Networking Academy · June 2019</dd></div>
+      <div id="languages"><dt>Languages</dt><dd>English C1 · German B2 · Arabic (native)</dd></div>
+    </dl>
+  </section>
+  <section id="contact">
+    <h2><span aria-hidden="true">05</span>Get in touch</h2>
+    <div class="contacts">
+      <div>
+        <p>I’m based in Zurich and open to frontend roles in Zurich and Aargau. I’d be happy to walk your team through one of my projects.</p>
+        <a href="mailto:nadimghazal71@gmail.com">nadimghazal71@gmail.com</a>
+        <a href="tel:+41767948518">+41 76 794 85 18</a>
+        <div class="actions">
+          <a href="https://www.linkedin.com/in/nadimghazal71/">LinkedIn <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a href="https://github.com/nadimghazal71-code">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+      </div>
+      <form hidden method="post" action="https://formsubmit.co/ajax/nadimghazal71@gmail.com"
+        data-ok="Message sent. Thank you!"
+        data-fail="Could not send. Please email me directly."
+        data-loading="Sending…">
+        <label>Name<input name="name" required autocomplete="name" maxlength="100"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+        <label>Message<textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+        <input name="_honey" hidden tabindex="-1" autocomplete="off">
+        <button class="button primary">Send message <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <div role="status"></div>
       </form>
     </div>
   </section>
-
 </main>
-
-<footer class="footer">
-  <p id="footerText"></p>
-</footer>
-
-<!-- content.js holds all the site's text; script.js renders it into the page and handles interactions -->
-<script src="content.js?v=20261211a"></script>
-<script src="script.js?v=20261211a"></script>
+<footer class="wrap"><span>© Nadim Ghazal</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
