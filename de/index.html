@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/poppins.css">
-<link rel="stylesheet" href="/style.css?v=20261213e">
-<script src="/script.js?v=20261213e" defer></script>
+<link rel="stylesheet" href="/style.css?v=20261215a">
+<script src="/script.js?v=20261215a" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Zum Inhalt</a>
@@ -56,7 +56,7 @@
     <div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Zürich, Schweiz</div>
     <h1>Nadim Ghazal</h1>
     <div class="role">Frontend-Entwickler <span>React &amp; TypeScript</span></div>
-    <p>Bei Lyst Technologies habe ich Banking-Oberflächen für Web und Mobilgeräte entwickelt und getestet. Als Freelancer habe ich wiederverwendbare React-Komponenten für einen Dokumenteditor entwickelt und an PDF-Generatoren mitgearbeitet.</p>
+    <p>Bei Lyst Technologies habe ich Banking-Oberflächen für Web und Mobilgeräte entwickelt und getestet. Zwei meiner Apps sind bei einer Wäscherei in Zürich Oerlikon und einem Autohaus im Einsatz.</p>
     <div class="permit"><i aria-hidden="true"></i> Aufenthaltsbewilligung B · In der Schweiz arbeitsberechtigt</div>
     <div class="actions">
       <a class="button primary" href="#projects">Projekte ansehen <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -69,7 +69,28 @@
     </div>
   </section>
   <section id="projects">
-    <h2><span aria-hidden="true">01</span>Ausgewählte Projekte</h2>
+    <h2><span aria-hidden="true">01</span>Kundenprojekte</h2>
+    <p class="caption">Beide Apps sind bei Kunden im Einsatz. Die interaktiven Demos verwenden fiktive Daten.</p>
+    <div class="clients"><article class="client" id="laundry">
+      <div class="scene"><span>Gewerbliche Wäscherei · Zürich Oerlikon</span><img src="/assets/linen.svg" width="680" height="258" alt=""></div>
+      <div class="copy">
+        <h3>Wäscherei-App</h3>
+        <div class="tags"><span>JavaScript</span><span>Python</span><span>IndexedDB</span></div>
+        <p>Die Mitarbeitenden erfassen Gewicht und Stückzahlen auf dem Smartphone und drucken Lieferscheine. Am Monatsende füllt die App die bestehenden Excel-Vorlagen der Wäscherei aus.</p>
+        <div class="actions"><a class="button" href="/projects/laundry/?lang=de">Lieferschein testen <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article><article class="client" id="probefahrt">
+      <div class="scene"><span>Autohaus · Android-App</span><img src="/assets/drive.svg" width="680" height="258" alt=""></div>
+      <div class="copy">
+        <h3>Probefahrt</h3>
+        <div class="tags"><span>React Native</span><span>Expo</span><span>Android</span></div>
+        <p>Ein Autohaus nutzt meine App, um Probefahrten offline zu dokumentieren. Die Mitarbeitenden erfassen Führerausweisfoto und Unterschrift, drucken das Formular und können es später auf dem Gerät wiederfinden.</p>
+        <div class="actions"><a class="button" href="/projects/probefahrt/?lang=de">Probefahrt testen <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article></div>
+  </section>
+  <section id="independent">
+    <h2><span aria-hidden="true">02</span>Eigene Projekte</h2>
     <div class="gallery"><article id="qr-bill" class="feature">
       <div class="copy">
         <h3>Swiss QR-Bill Studio</h3>
@@ -188,7 +209,7 @@
     </article></div>
   </section>
   <section id="experience">
-    <h2><span aria-hidden="true">02</span>Berufserfahrung</h2>
+    <h2><span aria-hidden="true">03</span>Berufserfahrung</h2>
     <div class="job">
       <div><h3>Freiberuflicher React-Entwickler</h3><span>Okt. 2024 – Jan. 2026</span></div>
       <ul><li>Wiederverwendbare React-Komponenten für einen webbasierten Dokumenteditor entwickelt. Dadurch liessen sich dieselben Bedienelemente in verschiedenen Vorlagen einsetzen.</li><li>Das Layout des Editors an Desktop- und kleinere Bildschirme angepasst.</li><li>An PDF-Generatoren mitgearbeitet, die aus den im Browser bearbeiteten Vorlagen fertige PDF-Dokumente erstellen.</li></ul>
@@ -201,21 +222,21 @@
     </div>
   </section>
   <section id="skills">
-    <h2><span aria-hidden="true">03</span>Kenntnisse</h2>
+    <h2><span aria-hidden="true">04</span>Kenntnisse</h2>
     <dl><div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, Next.js, HTML, CSS, React Native</dd></div><div><dt>Tests & Tools</dt><dd>Manuelle Tests, Vitest, GitHub Actions, Git, Vite, Chrome DevTools</dd></div><div><dt>Daten & Berichte</dt><dd>SQL, PostgreSQL, Supabase, BIRT Report Designer, PDF-Erstellung</dd></div>
       <div><dt>Arbeitsweise</dt><dd>Ich nutze KI als Programmierhilfe für Lösungsideen und Codeentwürfe und prüfe und teste die Änderungen selbst.</dd></div>
     </dl>
   </section>
   <section id="education">
-    <h2><span aria-hidden="true">04</span>Ausbildung & Sprachen</h2>
+    <h2><span aria-hidden="true">05</span>Ausbildung & Sprachen</h2>
     <dl>
       <div><dt>Bachelor in Informatik</dt><dd>Lebanese International University, Beirut · Juni 2022</dd></div>
       <div><dt>IT Essentials</dt><dd>Cisco Networking Academy · Juni 2019</dd></div>
-      <div id="languages"><dt>Sprachen</dt><dd>Englisch C1 · Deutsch B2 · Arabisch (Muttersprache)</dd></div>
+      <div id="languages"><dt>Sprachen</dt><dd>Englisch C1 · Deutsch B1 · Arabisch (Muttersprache)</dd></div>
     </dl>
   </section>
   <section id="contact">
-    <h2><span aria-hidden="true">05</span>Kontakt</h2>
+    <h2><span aria-hidden="true">06</span>Kontakt</h2>
     <div class="contacts">
       <div>
         <p>Ich wohne in Zürich und suche eine Stelle in der Frontend-Entwicklung im Raum Zürich oder im Aargau. Gerne zeige ich Ihrem Team eines meiner Projekte.</p>

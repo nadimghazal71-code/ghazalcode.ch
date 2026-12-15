@@ -254,3 +254,17 @@ footer {border-top:1px solid var(--line);padding:24px 0;justify-content:space-be
 .feedback span {font-weight:600;color:#096640}
 .feedback button {margin-left:auto;padding:0 12px;background:#5e3cd9;color:white}
 .feedback button:hover {background:#4526bc}
+.caption {margin:-12px 0 24px;font-size:15px}
+.clients {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.client {grid-template-rows:auto 1fr}
+.scene {padding:22px 28px 10px;background:radial-gradient(ellipse at 74% 75%,#296c70,#093e45 76%);color:#c9ffef}
+#probefahrt .scene {background:radial-gradient(ellipse at 75% 80%,#505f74,#1b2535 76%);color:#ffcabd}
+.scene span {font-size:13px;font-weight:500}
+.scene img {width:92%;margin:auto}
+.client .copy {padding:28px;justify-content:start}
+.client p {margin-bottom:22px}
+.client .actions {margin-top:auto}
+#laundry .button {background:#9af1d6;color:#093e45}
+#probefahrt .button {background:#ffb8a3;color:#441807}
+@media(max-width:800px){.clients{grid-template-columns:minmax(0,1fr)}.scene img{max-height:190px}.client .copy{padding:22px}.scene{padding:18px 22px 10px}}
+@media(max-width:480px){.caption{margin-top:0;font-size:14px}.scene span{font-size:12px}.client .copy{padding:18px}}

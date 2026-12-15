@@ -5,7 +5,7 @@ import portfolio from '../content.js';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const site = 'https://ghazalcode.ch';
-const version = '20261213e';
+const version = '20261215a';
 const email = 'nadimghazal71@gmail.com';
 const paths = {
   down: 'M12 4v16m-7-7 7 7 7-7',
@@ -102,6 +102,30 @@ function render(de) {
     </article>`;
   }
 
+  const clients = [
+    ['laundry','linen', t('Laundry management','Wäscherei-App'),t('Commercial laundry · Zürich Oerlikon','Gewerbliche Wäscherei · Zürich Oerlikon'),
+      ['JavaScript','Python','IndexedDB'],
+      t('Staff record weights and item counts on their phones and print a delivery note for each customer. At month-end, the app fills the Excel templates the laundry already uses.',
+        'Die Mitarbeitenden erfassen Gewicht und Stückzahlen auf dem Smartphone und drucken Lieferscheine. Am Monatsende füllt die App die bestehenden Excel-Vorlagen der Wäscherei aus.'),
+      t('Try the delivery note','Lieferschein testen')],
+    ['probefahrt','drive','Probefahrt',t('Car dealership · Android app','Autohaus · Android-App'),
+      ['React Native','Expo','Android'],
+      t('A car dealership uses my offline app to prepare test drive forms. Staff capture licence photos and signatures, then print the form or find it later on the same device.',
+        'Ein Autohaus nutzt meine App, um Probefahrten offline zu dokumentieren. Die Mitarbeitenden erfassen Führerausweisfoto und Unterschrift, drucken das Formular und können es später auf dem Gerät wiederfinden.'),
+      t('Try the test drive form','Probefahrt testen')]
+  ];
+  function client([id,art,name,context,stack,body,label]) {
+    return `<article class="client" id="${id}">
+      <div class="scene"><span>${context}</span><img src="/assets/${art}.svg" width="680" height="258" alt=""></div>
+      <div class="copy">
+        <h3>${name}</h3>
+        <div class="tags">${stack.map(tool=>`<span>${tool}</span>`).join('')}</div>
+        <p>${body}</p>
+        <div class="actions"><a class="button" href="/projects/${id}/${t('','?lang=de')}">${label} ${icon('arrow')}</a></div>
+      </div>
+    </article>`;
+  }
+
   return `<!doctype html>
 <html lang="${t('en','de-CH')}">
 <head>
@@ -170,24 +194,29 @@ function render(de) {
     </div>
   </section>
   <section id="projects">
-    ${heading(1,t('Selected projects','Ausgewählte Projekte'))}
+    ${heading(1,t('Client projects','Kundenprojekte'))}
+    <p class="caption">${t('Both apps are in use at client businesses. These interactive demos use fictional data.', 'Beide Apps sind bei Kunden im Einsatz. Die interaktiven Demos verwenden fiktive Daten.')}</p>
+    <div class="clients">${clients.map(client).join('')}</div>
+  </section>
+  <section id="independent">
+    ${heading(2,t('Independent projects','Eigene Projekte'))}
     <div class="gallery">${c.projects.map(project).join('\n')}</div>
   </section>
   <section id="experience">
-    ${heading(2,t('Experience','Berufserfahrung'))}
+    ${heading(3,t('Experience','Berufserfahrung'))}
     ${c.jobs.map(job=>`<div class="job">
       <div><h3>${job.title}</h3>${job.company?`<p>${job.company}</p>`:''}<span>${job.date}</span></div>
       <ul>${job.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
     </div>`).join('')}
   </section>
   <section id="skills">
-    ${heading(3,t('Skills','Kenntnisse'))}
+    ${heading(4,t('Skills','Kenntnisse'))}
     <dl>${c.skills.map(([label,body])=>`<div><dt>${label}</dt><dd>${body}</dd></div>`).join('')}
       <div><dt>${t('How I work','Arbeitsweise')}</dt><dd>${c.workflow}</dd></div>
     </dl>
   </section>
   <section id="education">
-    ${heading(4,t('Education & languages','Ausbildung & Sprachen'))}
+    ${heading(5,t('Education & languages','Ausbildung & Sprachen'))}
     <dl>
       <div><dt>${t('Bachelor of Computer Science','Bachelor in Informatik')}</dt><dd>Lebanese International University, Beirut · ${t('June','Juni')} 2022</dd></div>
       <div><dt>IT Essentials</dt><dd>Cisco Networking Academy · ${t('June','Juni')} 2019</dd></div>
@@ -195,7 +224,7 @@ function render(de) {
     </dl>
   </section>
   <section id="contact">
-    ${heading(5,t('Get in touch','Kontakt'))}
+    ${heading(6,t('Get in touch','Kontakt'))}
     <div class="contacts">
       <div>
         <p>${c.contact}</p>

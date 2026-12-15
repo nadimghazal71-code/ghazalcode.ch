@@ -14,8 +14,8 @@ function portfolio(de) {
     location: t('Based in Zurich, Switzerland', 'Zürich, Schweiz'),
     permit: t('Swiss B permit · No sponsorship required', 'Aufenthaltsbewilligung B · In der Schweiz arbeitsberechtigt'),
     intro: t(
-      'I built and tested web and mobile banking interfaces at Lyst Technologies. As a freelancer, I developed reusable React components for a document editor and worked on PDF generators.',
-      'Bei Lyst Technologies habe ich Banking-Oberflächen für Web und Mobilgeräte entwickelt und getestet. Als Freelancer habe ich wiederverwendbare React-Komponenten für einen Dokumenteditor entwickelt und an PDF-Generatoren mitgearbeitet.'
+      'I built and tested web and mobile banking interfaces at Lyst Technologies. I also built two apps now used by a laundry in Zürich Oerlikon and a car dealership.',
+      'Bei Lyst Technologies habe ich Banking-Oberflächen für Web und Mobilgeräte entwickelt und getestet. Zwei meiner Apps sind bei einer Wäscherei in Zürich Oerlikon und einem Autohaus im Einsatz.'
     ),
     projects: [
       {
@@ -127,7 +127,7 @@ function portfolio(de) {
     ],
     workflow: t('I use AI as a coding assistant to explore solutions and draft code, then review and test the changes myself.',
                 'Ich nutze KI als Programmierhilfe für Lösungsideen und Codeentwürfe und prüfe und teste die Änderungen selbst.'),
-    languages: t('English C1 · German B2 · Arabic (native)', 'Englisch C1 · Deutsch B2 · Arabisch (Muttersprache)'),
+    languages: t('English C1 · German B1 · Arabic (native)', 'Englisch C1 · Deutsch B1 · Arabisch (Muttersprache)'),
     contact: t('I’m based in Zurich and open to frontend roles in Zurich and Aargau. I’d be happy to walk your team through one of my projects.',
                'Ich wohne in Zürich und suche eine Stelle in der Frontend-Entwicklung im Raum Zürich oder im Aargau. Gerne zeige ich Ihrem Team eines meiner Projekte.')
   };

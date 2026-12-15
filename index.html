@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/poppins.css">
-<link rel="stylesheet" href="/style.css?v=20261213e">
-<script src="/script.js?v=20261213e" defer></script>
+<link rel="stylesheet" href="/style.css?v=20261215a">
+<script src="/script.js?v=20261215a" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -56,7 +56,7 @@
     <div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Based in Zurich, Switzerland</div>
     <h1>Nadim Ghazal</h1>
     <div class="role">Frontend Developer <span>React &amp; TypeScript</span></div>
-    <p>I built and tested web and mobile banking interfaces at Lyst Technologies. As a freelancer, I developed reusable React components for a document editor and worked on PDF generators.</p>
+    <p>I built and tested web and mobile banking interfaces at Lyst Technologies. I also built two apps now used by a laundry in Zürich Oerlikon and a car dealership.</p>
     <div class="permit"><i aria-hidden="true"></i> Swiss B permit · No sponsorship required</div>
     <div class="actions">
       <a class="button primary" href="#projects">View projects <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -69,7 +69,28 @@
     </div>
   </section>
   <section id="projects">
-    <h2><span aria-hidden="true">01</span>Selected projects</h2>
+    <h2><span aria-hidden="true">01</span>Client projects</h2>
+    <p class="caption">Both apps are in use at client businesses. These interactive demos use fictional data.</p>
+    <div class="clients"><article class="client" id="laundry">
+      <div class="scene"><span>Commercial laundry · Zürich Oerlikon</span><img src="/assets/linen.svg" width="680" height="258" alt=""></div>
+      <div class="copy">
+        <h3>Laundry management</h3>
+        <div class="tags"><span>JavaScript</span><span>Python</span><span>IndexedDB</span></div>
+        <p>Staff record weights and item counts on their phones and print a delivery note for each customer. At month-end, the app fills the Excel templates the laundry already uses.</p>
+        <div class="actions"><a class="button" href="/projects/laundry/">Try the delivery note <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article><article class="client" id="probefahrt">
+      <div class="scene"><span>Car dealership · Android app</span><img src="/assets/drive.svg" width="680" height="258" alt=""></div>
+      <div class="copy">
+        <h3>Probefahrt</h3>
+        <div class="tags"><span>React Native</span><span>Expo</span><span>Android</span></div>
+        <p>A car dealership uses my offline app to prepare test drive forms. Staff capture licence photos and signatures, then print the form or find it later on the same device.</p>
+        <div class="actions"><a class="button" href="/projects/probefahrt/">Try the test drive form <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </article></div>
+  </section>
+  <section id="independent">
+    <h2><span aria-hidden="true">02</span>Independent projects</h2>
     <div class="gallery"><article id="qr-bill" class="feature">
       <div class="copy">
         <h3>Swiss QR-Bill Studio</h3>
@@ -188,7 +209,7 @@
     </article></div>
   </section>
   <section id="experience">
-    <h2><span aria-hidden="true">02</span>Experience</h2>
+    <h2><span aria-hidden="true">03</span>Experience</h2>
     <div class="job">
       <div><h3>Freelance React Developer</h3><span>Oct 2024 – Jan 2026</span></div>
       <ul><li>Built reusable React components for a browser-based document editor so different templates could share the same interface elements.</li><li>Adapted the editor’s layout for desktop and smaller screens.</li><li>Worked on PDF generators that turned the templates people edited in the browser into finished PDF documents.</li></ul>
@@ -201,21 +222,21 @@
     </div>
   </section>
   <section id="skills">
-    <h2><span aria-hidden="true">03</span>Skills</h2>
+    <h2><span aria-hidden="true">04</span>Skills</h2>
     <dl><div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, Next.js, HTML, CSS, React Native</dd></div><div><dt>Testing & tools</dt><dd>Manual testing, Vitest, GitHub Actions, Git, Vite, Chrome DevTools</dd></div><div><dt>Data & reporting</dt><dd>SQL, PostgreSQL, Supabase, BIRT Report Designer, PDF generation</dd></div>
       <div><dt>How I work</dt><dd>I use AI as a coding assistant to explore solutions and draft code, then review and test the changes myself.</dd></div>
     </dl>
   </section>
   <section id="education">
-    <h2><span aria-hidden="true">04</span>Education & languages</h2>
+    <h2><span aria-hidden="true">05</span>Education & languages</h2>
     <dl>
       <div><dt>Bachelor of Computer Science</dt><dd>Lebanese International University, Beirut · June 2022</dd></div>
       <div><dt>IT Essentials</dt><dd>Cisco Networking Academy · June 2019</dd></div>
-      <div id="languages"><dt>Languages</dt><dd>English C1 · German B2 · Arabic (native)</dd></div>
+      <div id="languages"><dt>Languages</dt><dd>English C1 · German B1 · Arabic (native)</dd></div>
     </dl>
   </section>
   <section id="contact">
-    <h2><span aria-hidden="true">05</span>Get in touch</h2>
+    <h2><span aria-hidden="true">06</span>Get in touch</h2>
     <div class="contacts">
       <div>
         <p>I’m based in Zurich and open to frontend roles in Zurich and Aargau. I’d be happy to walk your team through one of my projects.</p>
