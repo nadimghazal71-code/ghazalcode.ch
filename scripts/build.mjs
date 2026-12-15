@@ -107,7 +107,7 @@ function render(de) {
       ['JavaScript','Python','IndexedDB'],
       t('Staff record weights and item counts on their phones and print a delivery note for each customer. At month-end, the app fills the Excel templates the laundry already uses.',
         'Die Mitarbeitenden erfassen Gewicht und Stückzahlen auf dem Smartphone und drucken Lieferscheine. Am Monatsende füllt die App die bestehenden Excel-Vorlagen der Wäscherei aus.'),
-      t('Try the delivery note','Lieferschein testen')],
+      t('Open laundry demo','Wäscherei-Demo öffnen')],
     ['probefahrt','drive','Probefahrt',t('Car dealership · Android app','Autohaus · Android-App'),
       ['React Native','Expo','Android'],
       t('A car dealership uses my offline app to prepare test drive forms. Staff capture licence photos and signatures, then print the form or find it later on the same device.',

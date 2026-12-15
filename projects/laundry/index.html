@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Demo · Nadim Ghazal</title>
+<title>Wäscherei · Demo</title>
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/assets/fonts/poppins.css">
-<link rel="stylesheet" href="../client.css">
-<script src="../client.js" defer></script>
+<link rel="stylesheet" href="laundry.css">
+<script src="excel.js" defer></script>
+<script src="laundry.js" defer></script>
 </head>
-<body class="laundry">
-<header><a href="/#projects">← Portfolio</a><a id="locale" href="?lang=de">DE</a></header>
-<main><noscript>Enable JavaScript for the interactive demo. Bitte JavaScript aktivieren.</noscript></main>
+<body>
+<header><div class="bar"><a href="/#laundry" id="back">← Portfolio</a><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#2163ee"/><path d="M12 8L6 11l3 6 3-1v8h8v-8l3 1 3-6-6-3c-1 5-7 5-8 0Z" fill="none" stroke="white" stroke-width="1.7"/></svg>Wäscherei</strong><div id="tools"></div></div></header>
+<nav></nav>
+<main><noscript>Enable JavaScript to try the demo.</noscript></main>
+<div id="notice" role="status"></div>
+<dialog></dialog><div id="paper"></div>
 </body></html>
